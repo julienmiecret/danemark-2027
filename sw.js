@@ -1,5 +1,5 @@
 // Service worker — Danemark 2026-2027 (PWA hors-ligne)
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = 'danemark2027-' + VERSION;
 const PRECACHE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
@@ -31,8 +31,10 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // Assets : cache d'abord
-  e.respondWith(caches.match(req).then((c) => c || fetch(req).then((res) => {
-    const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res;
-  })));
+  // Assets : réseau d'abord (mise à jour JS/CSS immédiate), cache si hors-ligne
+  e.respondWith(
+    fetch(req)
+      .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
+      .catch(() => caches.match(req).then((c) => c || caches.match('./')))
+  );
 });
