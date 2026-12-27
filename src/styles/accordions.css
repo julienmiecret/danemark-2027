@@ -1,0 +1,15 @@
+  .city{border:1px solid var(--border);border-radius:12px;margin:10px 0;background:var(--card)}
+  .city>summary{padding:13px 12px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+  .city>summary::after{content:"▾";float:right;color:var(--muted)}
+  .city[open]>summary{border-bottom:1px solid var(--border)}
+  .city[open]>summary::after{content:"▴"}
+  .rest{border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--card)}
+  .rest>summary{padding:10px 12px;cursor:pointer;font-size:14px;font-weight:600}
+  .rest>summary::after{content:"▾";float:right;color:var(--muted)}
+  .rest[open]>summary::after{content:"▴"}
+.traj{border:1px solid var(--border);border-radius:14px;margin:10px 0;background:var(--card);overflow:hidden}
+.traj>summary{padding:13px 12px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.traj>summary::after{content:"▾";float:right;color:var(--muted)}
+.traj[open]>summary{border-bottom:1px solid var(--border)}
+.traj[open]>summary::after{content:"▴"}
+.traj .card{margin:0;border:0;border-radius:0}

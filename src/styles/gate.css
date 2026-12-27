@@ -1,0 +1,11 @@
+/* ---- porte mot de passe ---- */
+.gate{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}
+.gate[hidden]{display:none}
+.gate-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;width:100%;max-width:300px;text-align:center}
+.gate-card h1{font-size:34px;margin:0 0 4px}
+.gate-card>p{color:var(--muted);font-size:14px;margin:0 0 14px}
+.gate-card input{width:100%;font-size:18px;text-align:center;letter-spacing:.35em;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--fg);outline:none}
+.gate-card input:focus{border-color:var(--accent)}
+.gate-card button{width:100%;margin-top:10px;padding:11px;font-size:15px;font-weight:600;border-radius:10px;border:none;background:var(--accent);color:#fff;cursor:pointer}
+.gate-card button:active{opacity:.8}
+.gate-err{color:var(--pink);font-size:13px;margin:10px 0 0}
