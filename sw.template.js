@@ -23,6 +23,16 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Maps / TikTok / IG : réseau direct
 
+  // Open-Meteo (slots météo) : réseau d'abord, cache (clé = URL) en secours.
+  if (url.hostname === "api.open-meteo.com") {
+    e.respondWith(
+      fetch(req)
+        .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
   // Navigation : réseau d'abord (index.html change à chaque build → version
   // vue immédiatement), cache si hors-ligne.
   if (req.mode === "navigate") {
