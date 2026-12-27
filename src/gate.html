@@ -1,8 +1,9 @@
 <div id="gate" class="gate">
   <form id="gateform" novalidate>
     <div class="gate-card">
-      <h1>🔒 🇩🇰</h1>
+      <h1><span aria-hidden="true">🔒 🇩🇰</span><span class="sr-only">Site privé — saisie du code d'accès</span></h1>
       <p>Site réservé au groupe du voyage</p>
+      <label for="gatepw" class="sr-only">Code d'accès à 4 chiffres</label>
       <input id="gatepw" type="password" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="• • • •" required autofocus>
       <button type="submit">Entrer</button>
       <p id="gateerr" class="gate-err" hidden>Code incorrect — réessaie</p>
