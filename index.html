@@ -6,7 +6,7 @@
 <title>🇩🇰 Danemark 2026-2027 — plan du voyage</title>
 <meta name="description" content="Plan du voyage Danemark 2026-2027 : itinéraire, recharge, parkings, restos chiens, activités. App installable, fonctionne hors-ligne.">
 <link rel="manifest" href="manifest.json">
-<link rel="stylesheet" href="styles.5f80cd3a.css">
+<link rel="stylesheet" href="styles.1f5c90ad.css">
 <meta name="theme-color" content="#0b5fff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,6 +36,13 @@
   <h1><span aria-hidden="true">🇩🇰</span> Danemark 2026-2027</h1>
   <div class="ver" id="ver" hidden></div>
 </header>
+<div class="citybar" id="gCity">
+  <button type="button" class="gchip on" data-f="all">Tout</button>
+  <button type="button" class="gchip" data-f="bremen"><span aria-hidden="true">🇩🇪</span> Brême</button>
+  <button type="button" class="gchip" data-f="odense"><span aria-hidden="true">🇩🇰</span> Odense</button>
+  <button type="button" class="gchip" data-f="cpgh"><span aria-hidden="true">🇩🇰</span> Copenhague</button>
+  <button type="button" class="gchip" data-f="ribe"><span aria-hidden="true">🇩🇰</span> Ribe</button>
+</div>
 <div class="wbox">
   <div class="wchips" id="wChips">
     <button type="button" class="wchip on" data-w="Bremen">🇩🇪 Brême<span>29-30/12</span></button>
@@ -48,16 +55,6 @@
     <div class="wp"><span>💨 Vent</span><b id="wV">…</b></div>
     <div class="wp"><span>🌧️ Pluies</span><b id="wP">…</b></div>
   </div>
-</div>
-<div class="card urgent">
-  <h2><span aria-hidden="true">🆘</span> Urgences — si gros souci</h2>
-  <div class="act"><b><a href="tel:112">112</a></b> police · ambulance · incendie (partout)</div>
-  <div class="act"><b><a href="tel:1813">1813</a></b> médecin de garde · Copenhague</div>
-  <div class="act"><b><a href="tel:70110707">70 11 07 07</a></b> médecin de garde · Odense / Sud</div>
-  <div class="act"><b><a href="tel:116117">116 117</a></b> médecin d'appel 24/7 · Allemagne</div>
-  <div class="act"><b><a href="tel:+33549042424">+33 5 49 04 24 24</a></b> assistance Peugeot (depuis l'étranger)</div>
-  <div class="act"><b><a href="tel:+498920204000">+49 89 20 20 40 00</a></b> ADAC — panne · Allemagne</div>
-  <div class="act"><b><a href="tel:70108092">70 10 80 92</a></b> SOS Dansk Autohjælp — panne · Danemark</div>
 </div>
 
 <nav class="tabs" aria-label="Sections du site">
@@ -192,7 +189,7 @@
 <!-- ============ 3 PARKINGS ============ -->
 <section id="s3">
   <div class="card"><h2><span aria-hidden="true">🅿️</span> Parkings</h2><p class="big" style="margin:0">Total 7 nuits : <b>~135-190 €</b>.</p></div>
-  <details class="traj" open>
+  <details class="traj" open data-gcity="bremen">
     <summary><span aria-hidden="true">🏨</span> <b>Brême</b> <span class="dist">29-30/12 · 1 nuit</span></summary>
     <div class="card">
       <div class="meteo-slot" data-city="Bremen" data-date="2026-12-29"></div>
@@ -208,7 +205,7 @@
       <div class="ok">⚡ <b>Ladesonne Faulenstraße 73</b><a class="maps" aria-label="Voir Ladesonne Faulenstraße sur Google Maps" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Ladesonne%20Faulenstra%C3%9Fe%20(Bremen)">📍</a> — CCS 50 kW à <b>200 m</b> de l'hôtel, 24/7, ~0,40 €/kWh (estimation ad-hoc — prix affiché en borne).<br>💡 <b>Recommandé</b> : Am Brill (parking + borne ~17 € + 13,5 €/30 kWh) ou hôtel + Ladesonne (marcher 200 m la nuit, ~24 € total).</div>
     </div>
   </details>
-  <details class="traj">
+  <details class="traj" data-gcity="odense">
     <summary><span aria-hidden="true">🏨</span> <b>Odense</b> <span class="dist">30/12-2/1 · 2 nuits</span></summary>
     <div class="card">
       <div class="meteo-slot" data-city="Odense" data-date="2026-12-30"></div>
@@ -232,7 +229,7 @@
       <div class="ok">💡 Rue payante 8h-20h lun-sam seulement → la nuit est gratuite partout. <b>Secours DC</b> : E.ON 300 kW à 4-5 km. <b>Recommandé</b> : prendre la prise 220 V à l'Airbnb (lent mais gratuit), sinon Parkering Syd (0 € + 22 kW).</div>
     </div>
   </details>
-  <details class="traj">
+  <details class="traj" data-gcity="cpgh">
     <summary><span aria-hidden="true">🏨</span> <b>Copenhague</b> <span class="dist">2-5/1 · 3 nuits</span></summary>
     <div class="card">
       <div class="meteo-slot" data-city="Copenhague" data-date="2027-01-02"></div>
@@ -247,7 +244,7 @@
       <div class="ok">💰 3 nuits : <b>117 €</b> (hôtel) / <b>145 €</b> (Jeudan) / Langelinie nuit = non publié → compter Jeudan · <b>dépôt 1500 DKK par CARTE</b> + ~20 €/nuit d'électricité. 22 kW → ~1h30 pour 30 kWh (nuit = ok).<br>💡 <b>Recommandé</b> : appeler l'Adina — si borne incluse, c'est l'option à 39 €/nuit, sinon Jeudan à 150 m (fiable, 220+ prises).</div>
     </div>
   </details>
-  <details class="traj">
+  <details class="traj" data-gcity="ribe">
     <summary><span aria-hidden="true">🏨</span> <b>Ribe</b> <span class="dist">5-8/1 · 3 nuits</span></summary>
     <div class="card">
       <div class="meteo-slot" data-city="Ribe" data-date="2027-01-05"></div>
@@ -268,12 +265,12 @@
 
 <!-- ============ 4 LOGEMENT ============ -->
 <section id="s4">
-  <div class="card"><h2><span aria-hidden="true">🏠</span> Logement</h2><p class="big" style="margin:0">4 adresses réservées, 9 nuits au total. Cliquer sur une ville : accès, bornes, magasins et lieux à ne pas rater.</p></div>
-  <details class="traj" open>
+  <details class="traj" open data-gcity="bremen">
     <summary><span aria-hidden="true">🏨</span> <b>Brême</b> <span class="dist">29→30/12 · 1 nuit</span></summary>
     <div class="card">
       <h2><span aria-hidden="true">🇩🇪</span> B&amp;B Hotel Bremen-Altstadt</h2>
       <p class="big">📍 Faulenstraße 45, 28195 Brême · ☎ +49 6146 8153573 · 2 chambres · <span class="price">132,93 €</span> · annulable · 🐕 chiens 12 €/nuit</p>
+      <iframe src="https://www.google.com/maps?q=B%26B%20Hotel%20Bremen-Altstadt%2C%20Faulenstra%C3%9Fe%2045%2C%2028195%20Bremen&z=15&output=embed" width="100%" height="140" style="border:0;border-radius:8px;margin:8px 0" loading="lazy" title="Carte — Brême"></iframe>
       <div class="ok">
         🕒 Arrivée dès 15h · départ avant 12h<br>
         🅿️ Parking hôtel (38 places, 12 €/nuit) + <b>Ladesonne 50 kW</b> à 200 m
@@ -290,11 +287,12 @@
       <div class="act">Marktplatz <span class="dist">8 min à pied — cathédrale + Bremer Brummer (le geist)</span></div>
     </div>
   </details>
-  <details class="traj">
+  <details class="traj" data-gcity="odense">
     <summary><span aria-hidden="true">🏡</span> <b>Odense</b> <span class="dist">30/12→2/1 · 2 nuits</span></summary>
     <div class="card">
       <h2><span aria-hidden="true">🇩🇰</span> Eksklusiv 2BR lejlighed (Tarup)</h2>
       <p class="big">📍 Musvågevej 5C, 5210 Odense (Tarup) · ☎ +45 31 31 39 90 · <span class="price">807 €</span> · annulation gratuite · <b>dépôt 1500 DKK EN ESPÈCES</b></p>
+      <iframe src="https://www.google.com/maps?q=Musv%C3%A5gevej%205C%2C%205210%20Odense&z=15&output=embed" width="100%" height="140" style="border:0;border-radius:8px;margin:8px 0" loading="lazy" title="Carte — Odense"></iframe>
       <a class="maplnk" href="assets/odense-guest.pdf" target="_blank">📄 PDF du hôte (accès, Wi-Fi, règles)</a>
       <div class="ok">
         🔑 Keybox <b>1985</b> — terrasse près de la porte principale · <b>remettre un code aléatoire</b> après usage<br>
@@ -314,11 +312,12 @@
       <div class="act">Centre-ville d'Odense <span class="dist">5 km en voiture — rue Sct. Knud, maison de Hans Christian Andersen</span></div>
     </div>
   </details>
-  <details class="traj">
+  <details class="traj" data-gcity="cpgh">
     <summary><span aria-hidden="true">🏨</span> <b>Copenhague</b> <span class="dist">2→5/1 · 3 nuits</span></summary>
     <div class="card">
       <h2><span aria-hidden="true">🇩🇰</span> Adina Apartment Hotel Copenhagen (Nordhavn)</h2>
       <p class="big">📍 Amerika Plads 7, 2100 København Ø · ☎ +45 88 19 35 00 · <span class="price">794 €</span> · non remboursable · <b>dépôt 1500 DKK PAR CARTE</b> · kitchenette dans chaque appartement</p>
+      <iframe src="https://www.google.com/maps?q=Adina%20Apartment%20Hotel%20Copenhagen%2C%20Amerika%20Plads%207&z=15&output=embed" width="100%" height="140" style="border:0;border-radius:8px;margin:8px 0" loading="lazy" title="Carte — Copenhague"></iframe>
       <div class="ok">
         🍳 Appartements avec kitchenette (pas de petit-déj obligatoire)<br>
         🅿️ Parking sous-sol : appeler +45 88 19 36 51
@@ -335,11 +334,12 @@
       <div class="act">Quartier Nordhavn <span class="dist">très calme, nouveau quartier portuaire — idéal pour dormir</span></div>
     </div>
   </details>
-  <details class="traj">
+  <details class="traj" data-gcity="ribe">
     <summary><span aria-hidden="true">🏡</span> <b>Ribe</b> <span class="dist">5→8/1 · 3 nuits</span></summary>
     <div class="card">
       <h2><span aria-hidden="true">🇩🇰</span> Smukt sommerhus (Tulipanvej)</h2>
       <p class="big">📍 Tulipanvej 6, 6760 Ribe · ☎ +45 60 13 60 93 · <span class="price">381 €</span> · non remboursable · boîte à clés <b>6532</b> · 🅿️ parking indriveway 2 places <b>gratuit</b> · 🐕 chiens sans supplément</p>
+      <iframe src="https://www.google.com/maps?q=Tulipanvej%206%2C%206760%20Ribe&z=15&output=embed" width="100%" height="140" style="border:0;border-radius:8px;margin:8px 0" loading="lazy" title="Carte — Ribe"></iframe>
       <div class="ok">
         🛏️ 3 chambres (2 doubles + superposé)<br>
         ⚠️ <b>Linge NON inclus — à emporter</b> (draps + serviettes)<br>
@@ -379,14 +379,6 @@
 <section id="s5">
   <div class="card">
     <h2><span aria-hidden="true">🍽️</span> Repas chiennes (4-6 pers.)</h2>
-    <p style="font-size:14px;margin:4px 0">Règle simple : <b>terrasse = chiens ok</b>, intérieur rare. Touche une ville, puis une ligne pour le détail. « Int. chiennes » = les seuls endroits où les chiens entrent.</p>
-    <div class="fchips" id="fCity">
-      <button type="button" class="fchip on" data-f="all">Toutes</button>
-      <button type="button" class="fchip" data-f="bremen"><span aria-hidden="true">🇩🇪</span> Brême</button>
-      <button type="button" class="fchip" data-f="odense"><span aria-hidden="true">🇩🇰</span> Odense</button>
-      <button type="button" class="fchip" data-f="cpgh"><span aria-hidden="true">🇩🇰</span> Copenhague</button>
-      <button type="button" class="fchip" data-f="ribe"><span aria-hidden="true">🇩🇰</span> Ribe</button>
-    </div>
   </div>
 
   <div class="card">
@@ -406,77 +398,111 @@
   <h3 class="h3" style="margin-top:12px" data-city="bremen"><span aria-hidden="true">🇩🇪</span> Brême (29→30/12)</h3>
   <details class="rest" data-city="bremen">
     <summary><span class="typ">dîner</span> <span class="dog ok">🐕 int.+ext.</span> <span class="typ">brasserie</span> <span class="typ">⭐ 4,6 · ~30 €</span> Kleiner Olymp — Schnoor · 0,3 km · 12h30-23h30 les 2 jours ✓ <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Kleiner%20Olymp%20Schnoor%20Bremen" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : dîner du 29/12, brasserie + bières locales. Brasserie du quartier de Schnoor : schnitzel, bières locales. <b>Chiens à l'intérieur</b> (confirmé, aucune restriction). Résa 6 pers : 0421 32 66 67. <b>Idéal dîner du 29/12</b> après la boucle centre (ouvert 30/12 aussi).</div>
+    <div class="rbody">Sert à : dîner du 29/12, brasserie + bières locales. Brasserie du quartier de Schnoor : schnitzel, bières locales. <b>Chiens à l'intérieur</b> (confirmé, aucune restriction). Résa 6 pers : 0421 32 66 67. <b>Idéal dîner du 29/12</b> après la boucle centre (ouvert 30/12 aussi).
+      <iframe src="https://www.google.com/maps?q=Kleiner%20Olymp%20Schnoor%20Bremen&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Kleiner Olymp"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="bremen">
     <summary><span class="typ">dîner</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">brasserie bière</span> <span class="typ">⭐ 4,7 · ~25 €</span> Beck's in'n Snoor — 0,4 km · 12h-23h les 2 jours <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Beck's%20in'n%20Snoor%20Bremen" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : dîner/repas du 29-30/12 en terrasse. Maison de la bière Beck's (née à Brême) : bières locales + plats nordiques. ⚠ <b>Chiens NON admis à l'intérieur</b> (site officiel, page réservation). Résa même jour : 0421 32 31 30.</div>
+    <div class="rbody">Sert à : dîner/repas du 29-30/12 en terrasse. Maison de la bière Beck's (née à Brême) : bières locales + plats nordiques. ⚠ <b>Chiens NON admis à l'intérieur</b> (site officiel, page réservation). Résa même jour : 0421 32 31 30.
+      <iframe src="https://www.google.com/maps?q=Beck's%20in'n%20Snoor%20Bremen&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Beck's in'n Snoor"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="bremen">
     <summary><span class="typ">déjeuner</span> <span class="dog ok">🐕 int.+ext.</span> <span class="typ">brasserie allemande</span> <span class="typ">⭐ 4,4 · ~30 €</span> Paulaner's an der Schlachte — front de Weser · 0,8 km · 11h-23h <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Paulaners%20an%20der%20Schlachte%20Bremen" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : repas du 29-30/12 (déjeuner ou dîner), vue sur la Weser. Face au fleuve, grues et bateaux. <b><span title="chiens admis à l'intérieur" style="border-bottom:1px dotted var(--muted);cursor:help">« Hunde in Innenräumen erlaubt »</span></b> (Weser-Kurier) — résa uniquement pour l'intérieur : 0421 169 06 91. <b>Vue = le meilleur spot du dîner</b>.</div>
+    <div class="rbody">Sert à : repas du 29-30/12 (déjeuner ou dîner), vue sur la Weser. Face au fleuve, grues et bateaux. <b><span title="chiens admis à l'intérieur" style="border-bottom:1px dotted var(--muted);cursor:help">« Hunde in Innenräumen erlaubt »</span></b> (Weser-Kurier) — résa uniquement pour l'intérieur : 0421 169 06 91. <b>Vue = le meilleur spot du dîner</b>.
+      <iframe src="https://www.google.com/maps?q=Paulaners%20an%20der%20Schlachte%20Bremen&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Paulaner's an der Schlachte"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="bremen">
     <summary><span class="typ">repli</span> <span class="dog ok">🐕 int.+ext.</span> <span class="typ">café · dej</span> <span class="typ">⭐ 3,8 · ~20 €</span> Café del Sol (Neustadt) — 2 km · 9h-24h <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20del%20Sol%20Neustadt%20Bremen" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : repli intérieur si mauvais temps (30/12). Niedersachsendamm 1 (quartier Neustadt, 2 km). Chaîne allemande, <b>FAQ officiel : « Hunde sind in allen Cafés willkommen »</b>. L'option si le temps est nul le 30/12. Résa : 0421 878 59 00.</div>
+    <div class="rbody">Sert à : repli intérieur si mauvais temps (30/12). Niedersachsendamm 1 (quartier Neustadt, 2 km). Chaîne allemande, <b>FAQ officiel : « Hunde sind in allen Cafés willkommen »</b>. L'option si le temps est nul le 30/12. Résa : 0421 878 59 00.
+      <iframe src="https://www.google.com/maps?q=Caf%C3%A9%20del%20Sol%20Neustadt%20Bremen&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Café del Sol (Neustadt)"></iframe>
+    </div>
   </details>
 
   <details class="rest" data-city="bremen">
     <summary><span class="typ">petit-déj</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">café · brunch</span> <span class="typ">⭐ 4,6 · ~15 €</span> Teestübchen im Schnoor — Wüstestätte 1 · 0,3 km · mer-lun 10h-18h (fermé mar) <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Teest%C3%Bcbchen%20im%20Schnoor%20W%C3%BCstest%C3%A4tte%201%20Bremen" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : le petit-déj/brunch du 30/12 (avant le départ 15h). Salon de thé de 1630 en plein Schnoor : carte du petit-déj de 10h-12h, scones, Kuchen maison (gluten-free/vegan). <b>« Dogs allowed »</b> (fiche officielle Yelp) — intérieur à confirmer, cour (Hofgarten) à l'extérieur. 30/12 = mercredi → ouvert. 5-6 tables non réservées, sinon : 0421 32 38 67 (résa limitée à 2 h).</div>
+    <div class="rbody">Sert à : le petit-déj/brunch du 30/12 (avant le départ 15h). Salon de thé de 1630 en plein Schnoor : carte du petit-déj de 10h-12h, scones, Kuchen maison (gluten-free/vegan). <b>« Dogs allowed »</b> (fiche officielle Yelp) — intérieur à confirmer, cour (Hofgarten) à l'extérieur. 30/12 = mercredi → ouvert. 5-6 tables non réservées, sinon : 0421 32 38 67 (résa limitée à 2 h).
+      <iframe src="https://www.google.com/maps?q=Teest%C3%Bcbchen%20im%20Schnoor%20W%C3%BCstest%C3%A4tte%201%20Bremen&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Teestübchen im Schnoor"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="bremen">
     <summary><span class="typ">déjeuner</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">tapas espagnoles</span> <span class="typ">⭐ 4,7 · ~25 €</span> Aioli im Schnoor — Schnoor 3-4 · 0,3 km · 12h-23h (7 j/7) <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Aioli%20im%20Schnoor%20Bremen" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : le déjeuner du 30/12 avant le départ 15h. Tapas espagnoles au cœur du Schnoor : « Daily Lunch » 3 plats <b>15,90 €</b> (site officiel). 12h-23h tous les jours. Chiens : non documenté → <b>appeler +49 421 89 80 88 22</b> ; ~20 places extérieures sur la Schnoorgasse. Résa en ligne.</div>
+    <div class="rbody">Sert à : le déjeuner du 30/12 avant le départ 15h. Tapas espagnoles au cœur du Schnoor : « Daily Lunch » 3 plats <b>15,90 €</b> (site officiel). 12h-23h tous les jours. Chiens : non documenté → <b>appeler +49 421 89 80 88 22</b> ; ~20 places extérieures sur la Schnoorgasse. Résa en ligne.
+      <iframe src="https://www.google.com/maps?q=Aioli%20im%20Schnoor%20Bremen&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Aioli im Schnoor"></iframe>
+    </div>
   </details>
 
   <h3 class="h3" data-city="odense"><span aria-hidden="true">🇩🇰</span> Odense (30/12→1/1)</h3>
   <details class="rest" data-city="odense">
     <summary><span class="typ">dîner</span> <span class="dog ok">🐕 int.+ext.</span> <span class="typ">hôtel-restaurant</span> <span class="typ">⭐ 4,0 · ~50 €/pers</span> Restaurant Albert (Vestergade 13) · <b>30/12 : 17h-23h</b> <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Restaurant%20Albert%20Vestergade%2013%20Odense" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : le grand dîner du 30/12, buffet + bar illimitée. Buffet payé au temps : <b>295 kr/1,5 h</b> (mar-jeu) · 375 kr/2 h · 475 kr/2,5 h, <b>bar illimitée incluse</b>. <b><span title="tous les chiens sont bienvenus, dedans comme dehors (VisitOdense)" style="border-bottom:1px dotted var(--muted);cursor:help">« Alle hunde er velkomne, både indenfor og ude »</span></b> (VisitOdense officiel) — bol d'eau mise au bord. <b>⚠ Ouvert uniquement le 30/12 (17h-23h) · 31/12 ET 1/1 = FERMÉ</b>. Résa 6 pers : +45 66 12 02 22.<div class="warn">📞 <b>À RÉSERVER avant le départ</b> : 30/12 dès 17h, 6 pers. + 2 chiens : +45 66 12 02 22</div></div>
+    <div class="rbody">Sert à : le grand dîner du 30/12, buffet + bar illimitée. Buffet payé au temps : <b>295 kr/1,5 h</b> (mar-jeu) · 375 kr/2 h · 475 kr/2,5 h, <b>bar illimitée incluse</b>. <b><span title="tous les chiens sont bienvenus, dedans comme dehors (VisitOdense)" style="border-bottom:1px dotted var(--muted);cursor:help">« Alle hunde er velkomne, både indenfor og ude »</span></b> (VisitOdense officiel) — bol d'eau mise au bord. <b>⚠ Ouvert uniquement le 30/12 (17h-23h) · 31/12 ET 1/1 = FERMÉ</b>. Résa 6 pers : +45 66 12 02 22.<div class="warn">📞 <b>À RÉSERVER avant le départ</b> : 30/12 dès 17h, 6 pers. + 2 chiens : +45 66 12 02 22</div>
+      <iframe src="https://www.google.com/maps?q=Restaurant%20Albert%20Vestergade%2013%20Odense&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Restaurant Albert"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="odense">
     <summary><span class="typ">soirée</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">brasserie</span> <span class="typ">⭐ 4,2 · ~30 €</span> Olivia Brasserie — 0,3 km · <b>31/12 : 17h→minuit</b> <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Olivia%20Brasserie%20Odense" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : le dîner du 31/12 (réveillon). Cuisine française + vins. Ouverte le soir du réveillon (chiens à l'Airbnb, vous seuls). Intérieur : non documenté → <b>appeler +45 66 17 87 44</b>. <b>⚠ Réserver le 31/12</b> (Nouvel An : menu 6 services, dépôt 200 kr/pers).<div class="warn">📞 <b>À RÉSERVER avant le départ</b> : 31/12 17h, 6 pers., menu Nouvel An (dépôt 200 kr/pers) : +45 66 17 87 44</div></div>
+    <div class="rbody">Sert à : le dîner du 31/12 (réveillon). Cuisine française + vins. Ouverte le soir du réveillon (chiens à l'Airbnb, vous seuls). Intérieur : non documenté → <b>appeler +45 66 17 87 44</b>. <b>⚠ Réserver le 31/12</b> (Nouvel An : menu 6 services, dépôt 200 kr/pers).<div class="warn">📞 <b>À RÉSERVER avant le départ</b> : 31/12 17h, 6 pers., menu Nouvel An (dépôt 200 kr/pers) : +45 66 17 87 44</div>
+      <iframe src="https://www.google.com/maps?q=Olivia%20Brasserie%20Odense&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Olivia Brasserie"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="odense">
     <summary><span class="typ">dîner</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">auberge historique</span> <span class="typ">⭐ 4,4 · ~30 €</span> Den Gamle Kro — 0,3 km · 11h30-21h (30/12) <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Den%20Gamle%20Kro%20Odense" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : le dernier dîner du 30/12 en auberge historique. L'auberge historique d'Odense. ⚠ Leur « julemenu 31/12 » est un <b>menu à EMPORTER</b> (498 kr/pers, retrait 11h-13h au Café Palæet) — pas de dîner en salle le 31. Intérieur chiennes : à confirmer au +45 66 12 14 33. <b>30/12 : 11h30-21h</b> (dernier dîner sûr avant le réveillon).</div>
+    <div class="rbody">Sert à : le dernier dîner du 30/12 en auberge historique. L'auberge historique d'Odense. ⚠ Leur « julemenu 31/12 » est un <b>menu à EMPORTER</b> (498 kr/pers, retrait 11h-13h au Café Palæet) — pas de dîner en salle le 31. Intérieur chiennes : à confirmer au +45 66 12 14 33. <b>30/12 : 11h30-21h</b> (dernier dîner sûr avant le réveillon).
+      <iframe src="https://www.google.com/maps?q=Den%20Gamle%20Kro%20Odense&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Den Gamle Kro"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="odense">
     <summary><span class="typ">café</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">café · dej</span> <span class="typ">⭐ 4,2 · ~20 €</span> Café Skt. Gertrud — 0,4 km · <b>ouvert 31/12 9h→0h · 1/1 9h-3h (à confirmer)</b> <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Skt.%20Gertrud%20Odense" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : soirée du 31/12 en terrasse + petit-déj du 1/1. Café central garanti ouvert le soir du 31 (9h-0h, calendrier officiel). Le 1/1 : horaires habituels ven/sam = 9h-3h, <b>à confirmer au +45 65 91 33 02</b> (calendrier officiel non publié). <b>Le petit-déj du 1/1 est réglé si ouvert.</b> Intérieur : non documenté.</div>
+    <div class="rbody">Sert à : soirée du 31/12 en terrasse + petit-déj du 1/1. Café central garanti ouvert le soir du 31 (9h-0h, calendrier officiel). Le 1/1 : horaires habituels ven/sam = 9h-3h, <b>à confirmer au +45 65 91 33 02</b> (calendrier officiel non publié). <b>Le petit-déj du 1/1 est réglé si ouvert.</b> Intérieur : non documenté.
+      <iframe src="https://www.google.com/maps?q=Caf%C3%A9%20Skt.%20Gertrud%20Odense&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Café Skt. Gertrud"></iframe>
+    </div>
   </details>
 
   <details class="rest" data-city="odense">
     <summary><span class="typ">petit-déj</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">café · brunch</span> <span class="typ">⭐ 4,6 · ~20 €</span> Mr. Torp — Vintapperstræde 16 · 0,4 km · mar-jeu 10h-16h · ven 10h-20h <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Mr.%20Torp%20Vintapperstr%C3%A6de%2016%20Odense" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : le petit-déj du 31/12 (jeu 10h) + petit-déj/déjeuner du 1/1 (ven 10h). Petite café classique : brunch plat (175 kr), smørrebrød dès 12h, gâteaux, scones. <b><span title="chiens bienvenus en extérieur en laisse (VisitOdense)" style="border-bottom:1px dotted var(--muted);cursor:help">« I udendørsområdet er hunde i snor velkomne »</span></b> (VisitOdense officiel). Intérieur : <b>appeler +45 40 12 15 93</b>. ⚠ Fermé le lundi (29/12) — ouvert le 31/12 et le 1/1 (jour férié à confirmer).</div>
+    <div class="rbody">Sert à : le petit-déj du 31/12 (jeu 10h) + petit-déj/déjeuner du 1/1 (ven 10h). Petite café classique : brunch plat (175 kr), smørrebrød dès 12h, gâteaux, scones. <b><span title="chiens bienvenus en extérieur en laisse (VisitOdense)" style="border-bottom:1px dotted var(--muted);cursor:help">« I udendørsområdet er hunde i snor velkomne »</span></b> (VisitOdense officiel). Intérieur : <b>appeler +45 40 12 15 93</b>. ⚠ Fermé le lundi (29/12) — ouvert le 31/12 et le 1/1 (jour férié à confirmer).
+      <iframe src="https://www.google.com/maps?q=Mr.%20Torp%20Vintapperstr%C3%A6de%2016%20Odense&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Mr. Torp"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="odense">
     <summary><span class="typ">dîner</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">franco-nordique</span> <span class="typ">~60-90 €/pers</span> Restaurant Umage — Vestergade 15 · 0,2 km · <b>30/12 & 31/12 : 17h30-23h</b> (mer-sam) <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Restaurant%20Umage%20Vestergade%2015%20Odense" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : l'option dîner du 30/12 (alternative à Albert) ou du 31/12 si Olivia est complet. Franco-nordique, menus 3/5/7 services + à la carte. <b>Ouvert mer-sam 17h30-23h</b> (calendrier VisitOdense officiel, 30 et 31/12 confirmés 17h30-23h). Chiens : non documenté → <b>appeler +45 53 65 96 09</b>. Résa : Easytable. Gamme de prix plus haute que le buffet Albert — l'option si le buffet ne tente pas tout le monde.</div>
+    <div class="rbody">Sert à : l'option dîner du 30/12 (alternative à Albert) ou du 31/12 si Olivia est complet. Franco-nordique, menus 3/5/7 services + à la carte. <b>Ouvert mer-sam 17h30-23h</b> (calendrier VisitOdense officiel, 30 et 31/12 confirmés 17h30-23h). Chiens : non documenté → <b>appeler +45 53 65 96 09</b>. Résa : Easytable. Gamme de prix plus haute que le buffet Albert — l'option si le buffet ne tente pas tout le monde.
+      <iframe src="https://www.google.com/maps?q=Restaurant%20Umage%20Vestergade%2015%20Odense&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Restaurant Umage"></iframe>
+    </div>
   </details>
 
   <h3 class="h3" data-city="cpgh"><span aria-hidden="true">🇩🇰</span> Copenhague (2→5/1)</h3>
   <details class="rest" data-city="cpgh">
     <summary><span class="typ">brunch</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">⭐ 4,3 · ~35 €</span> Wulff & Konstali — Nordhavn (Århusgade 130) · 0,5 km · 7h-18h <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Wulff%20og%20Konstali%20%C3%85rhusgade%20130%20K%C3%B8benhavn" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : les brunchs du matin (2-5/1), nordique. Au pied de l'Adina : brunch et repas nordiques. ⚠ <b>FAQ officiel : chiens NON admis à l'intérieur</b> — terrasse en laisse uniquement. Le plus pratique géographiquement (5 min à pied, 7h-18h), mais pas dedans.</div>
+    <div class="rbody">Sert à : les brunchs du matin (2-5/1), nordique. Au pied de l'Adina : brunch et repas nordiques. ⚠ <b>FAQ officiel : chiens NON admis à l'intérieur</b> — terrasse en laisse uniquement. Le plus pratique géographiquement (5 min à pied, 7h-18h), mais pas dedans.
+      <iframe src="https://www.google.com/maps?q=Wulff%20og%20Konstali%20%C3%85rhusgade%20130%20K%C3%B8benhavn&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Wulff &amp; Konstali"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="cpgh">
     <summary><span class="typ">café</span> <span class="dog ok">🐕 int.+ext.</span> <span class="typ">café · dej</span> <span class="typ">⭐ 4,5 · ~15 €</span> La Cabra — Nordhavn · 0,5 km · 7h30-18h <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=La%20Cabra%20Nordhavn%20K%C3%B8benhavn" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : café de spécialité + pâtisseries le matin. Café de spécialité + pâtisseries (Århusgade 118X). Intérieur : <b>non documenté → appeler</b> (pas de résa, walk-in). 7h30-18h, dim 8h-17h.</div>
+    <div class="rbody">Sert à : café de spécialité + pâtisseries le matin. Café de spécialité + pâtisseries (Århusgade 118X). Intérieur : <b>non documenté → appeler</b> (pas de résa, walk-in). 7h30-18h, dim 8h-17h.
+      <iframe src="https://www.google.com/maps?q=La%20Cabra%20Nordhavn%20K%C3%B8benhavn&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — La Cabra"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="cpgh">
     <summary><span class="typ">petit-déj</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">brunch · végé</span> <span class="typ">⭐ 4,5 · ~20 €</span> Baryl — Østerbro (Århusgade 78) · 0,6 km · lun-ven 9h30-15h30 · sam-dim 9h-16h30 <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Baryl%20%C3%85rhusgade%2078%20K%C3%B8benhavn" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : 2ᵉ petit-déj/brunch de Nordhavn (2-3/1), ouvert le sam 2/1 ET le dim 3/1. Café-bruncher vegetarian/vegan (Århusgade 78, 5 min à pied) : brunch plateaux 169-199 kr, kaffe La Cabra, vegan + gluten-free. 7 j/7 (site officiel). Chiens : non documenté → <b>appeler +45 30 14 39 34</b>. Résa en ligne (1-8 pers.).</div>
+    <div class="rbody">Sert à : 2ᵉ petit-déj/brunch de Nordhavn (2-3/1), ouvert le sam 2/1 ET le dim 3/1. Café-bruncher vegetarian/vegan (Århusgade 78, 5 min à pied) : brunch plateaux 169-199 kr, kaffe La Cabra, vegan + gluten-free. 7 j/7 (site officiel). Chiens : non documenté → <b>appeler +45 30 14 39 34</b>. Résa en ligne (1-8 pers.).
+      <iframe src="https://www.google.com/maps?q=Baryl%20%C3%85rhusgade%2078%20K%C3%B8benhavn&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Baryl"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="cpgh">
     <summary><span class="typ">dîner</span> <span class="dog ok">🐕 int.+ext.</span> <span class="typ">sushi · décontracté</span> <span class="typ">⭐ 4,4 · ~40 €</span> Sticks'n'Sushi Østerbro — 2 km · 10h30-23h <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Sticks'n'Sushi%20%C3%98sterbro%20K%C3%B8benhavn" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : LE dîner intérieur chiennes de Copenhague. Sushi, « Paws on the Floor » : <b>chiens dedans + terrasse</b> (liste officielle, page dédiée). Laisser en laisse, prévenir à la résa. <b>LE dîner intérieur chiennes de Copenhague</b>. Résa : +45 35 38 34 63 / OpenTable.<div class="warn">📞 <b>À RÉSERVER avant le départ</b> : 1 dîner sur 3 nuits, 6 pers. + note « 2 dogs » : +45 35 38 34 63</div></div>
+    <div class="rbody">Sert à : LE dîner intérieur chiennes de Copenhague. Sushi, « Paws on the Floor » : <b>chiens dedans + terrasse</b> (liste officielle, page dédiée). Laisser en laisse, prévenir à la résa. <b>LE dîner intérieur chiennes de Copenhague</b>. Résa : +45 35 38 34 63 / OpenTable.<div class="warn">📞 <b>À RÉSERVER avant le départ</b> : 1 dîner sur 3 nuits, 6 pers. + note « 2 dogs » : +45 35 38 34 63</div>
+      <iframe src="https://www.google.com/maps?q=Sticks'n'Sushi%20%C3%98sterbro%20K%C3%B8benhavn&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Sticks'n'Sushi Østerbro"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="cpgh">
     <summary><span class="typ">déjeuner</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">restaurant de port</span> <span class="typ">⭐ 3,9 · ~35 €</span> Nyhavn 41 — Nyhavn · 3,5 km · ~11h-23h <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Nyhavn%2041%20K%C3%B8benhavn" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : smørrebrød / fruits de mer en terrasse, vue Nyhavn (beau temps). Smørrebrød et fruits de mer sur la place colorée. <b>Site officiel : terrasse uniquement</b> (laisse) — en janvier, vent/glacial. Beau temps seulement, jour 2 ou 3 avant 16h30. Intérieur : +45 22 73 63 54.</div>
+    <div class="rbody">Sert à : smørrebrød / fruits de mer en terrasse, vue Nyhavn (beau temps). Smørrebrød et fruits de mer sur la place colorée. <b>Site officiel : terrasse uniquement</b> (laisse) — en janvier, vent/glacial. Beau temps seulement, jour 2 ou 3 avant 16h30. Intérieur : +45 22 73 63 54.
+      <iframe src="https://www.google.com/maps?q=Nyhavn%2041%20K%C3%B8benhavn&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Nyhavn 41"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="cpgh">
     <summary><span class="typ">repli</span> <span class="dog ok">🐕 int.+ext.</span> <span class="typ">repli</span> Replis dîner 4/1 : Sticks'n'Sushi (2ᵉ fois) ou La Cabra matin</summary>
@@ -486,28 +512,40 @@
   <h3 class="h3" data-city="ribe"><span aria-hidden="true">🇩🇰</span> Ribe (5→8/1)</h3>
   <details class="rest" data-city="ribe">
     <summary><span class="typ">dîner</span> <span class="dog no">🐕 FERMÉ 5-8/1</span> <span class="typ">restaurant historique</span> Backhaus (1856) — Grydergade 12 · réouvre le 9/1 <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Backhuset%201856%20Grydergade%2012%20Ribe" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">⚠ <b>Juleferie (vacances de Noël) du 23/12 au 8/1 inclus — fermé pendant tout le séjour, réouverture 9/1.</b> Sinon chiens dedans+dehors confirmés (2 sources). Tél 75 42 11 01.</div>
+    <div class="rbody">⚠ <b>Juleferie (vacances de Noël) du 23/12 au 8/1 inclus — fermé pendant tout le séjour, réouverture 9/1.</b> Sinon chiens dedans+dehors confirmés (2 sources). Tél 75 42 11 01.
+      <iframe src="https://www.google.com/maps?q=Backhuset%201856%20Grydergade%2012%20Ribe&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Backhaus (1856)"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="ribe">
     <summary><span class="typ">dîner</span> <span class="dog no">🐕 FERMÉ 31/12-21/1</span> <span class="typ">restaurant de port</span> Sælhunden — Skibbroen 13, sur l'Å · réouvre le 22/1 <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=S%C3%A6lhunden%20Skibbroen%2013%20Ribe" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">⚠ <b>Fermé du 31/12 au 21/1</b> (réouverture 22/1) — pendant tout le séjour. Sinon terrasse uniquement (pas d'intérieur avec chiens), bakskuld au menu. Tél 75 42 09 46.</div>
+    <div class="rbody">⚠ <b>Fermé du 31/12 au 21/1</b> (réouverture 22/1) — pendant tout le séjour. Sinon terrasse uniquement (pas d'intérieur avec chiens), bakskuld au menu. Tél 75 42 09 46.
+      <iframe src="https://www.google.com/maps?q=S%C3%A6lhunden%20Skibbroen%2013%20Ribe&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Sælhunden"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="ribe">
     <summary><span class="typ">dîner</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">bistro</span> <span class="typ">⭐ 4,3 · ~30 €</span> Weis Stue — Torvet 2 · 2,2 km · carte 12h-16h / 17h-20h30 <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Weis%20Stue%20Torvet%20Ribe" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : le dîner de repli du 5/1 (Backhaus fermé). Sur la place principale, cuisine danoise. Intérieur avec chiens : <b>non documenté</b> (annuaire officiel Ribe = extérieur) → +45 75 42 07 00. Résa 6 pers en ligne (Easytable). <b>Dîner de repli du 5/1</b> (Backhaus fermé).<div class="warn">📞 <b>À RÉSERVER avant le départ</b> : 5/1, 6 pers., demander les chiens : +45 75 42 07 00</div></div>
+    <div class="rbody">Sert à : le dîner de repli du 5/1 (Backhaus fermé). Sur la place principale, cuisine danoise. Intérieur avec chiens : <b>non documenté</b> (annuaire officiel Ribe = extérieur) → +45 75 42 07 00. Résa 6 pers en ligne (Easytable). <b>Dîner de repli du 5/1</b> (Backhaus fermé).<div class="warn">📞 <b>À RÉSERVER avant le départ</b> : 5/1, 6 pers., demander les chiens : +45 75 42 07 00</div>
+      <iframe src="https://www.google.com/maps?q=Weis%20Stue%20Torvet%20Ribe&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Weis Stue"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="ribe">
     <summary><span class="typ">déjeuner</span> <span class="dog ok">🐕 int. coin</span> <span class="typ">café · dej</span> <span class="typ">⭐ 4,4 · ~20 €</span> Café Quedens — Overdammen 10 · 2,2 km · 9h30-18h <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Quedens%20Overdammen%2010%20Ribe" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : LE repas intérieur chiennes de Ribe (repli par mauvais temps) + dernier café du 7/1. <b>Le seul avec un coin intérieur chiennes par mauvais temps</b> (annuaire officiel Ribe) — en janvier, quasi systématique. <b>LE repas intérieur chiennes de Ribe</b>. Résa : +45 75 41 10 50. <b>Le dernier café du 7/1 avant le départ</b>.</div>
+    <div class="rbody">Sert à : LE repas intérieur chiennes de Ribe (repli par mauvais temps) + dernier café du 7/1. <b>Le seul avec un coin intérieur chiennes par mauvais temps</b> (annuaire officiel Ribe) — en janvier, quasi systématique. <b>LE repas intérieur chiennes de Ribe</b>. Résa : +45 75 41 10 50. <b>Le dernier café du 7/1 avant le départ</b>.
+      <iframe src="https://www.google.com/maps?q=Caf%C3%A9%20Quedens%20Overdammen%2010%20Ribe&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Café Quedens"></iframe>
+    </div>
   </details>
 
   <details class="rest" data-city="ribe">
     <summary><span class="typ">petit-déj</span> <span class="dog ext">🐕 terrasse</span> <span class="typ">boulangerie</span> <span class="typ">⭐ 4,6 · ~10 €</span> Pompei Bageri — Saltgade 7 · centre · 6h30-17h (lun-ven) · 6h30-14h sam · 6h30-12h dim <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Pompei%20Bageri%20Saltgade%207%20Ribe" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : les petits-déjs du 6/1 et 7/1 (et déj du 5/1 avant Quedens). Boulangerie de Ribe, pain au four à pierre réputé, viennoiseries + kaffe. Horaires site officiel : 6h30-17h lun-ven, 6h30-14h sam, 6h30-12h dim ; <b>fermé 24-26/12 et le 1/1</b> (ouvert 5-7/1 ✓). Chiens : non documenté → <b>appeler +45 75 42 01 05</b> (comptoir debout, pas de chaises pour les chiens).</div>
+    <div class="rbody">Sert à : les petits-déjs du 6/1 et 7/1 (et déj du 5/1 avant Quedens). Boulangerie de Ribe, pain au four à pierre réputé, viennoiseries + kaffe. Horaires site officiel : 6h30-17h lun-ven, 6h30-14h sam, 6h30-12h dim ; <b>fermé 24-26/12 et le 1/1</b> (ouvert 5-7/1 ✓). Chiens : non documenté → <b>appeler +45 75 42 01 05</b> (comptoir debout, pas de chaises pour les chiens).
+      <iframe src="https://www.google.com/maps?q=Pompei%20Bageri%20Saltgade%207%20Ribe&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Pompei Bageri"></iframe>
+    </div>
   </details>
   <details class="rest" data-city="ribe">
     <summary><span class="typ">déjeuner</span> <span class="dog ok">🐕 int.+ext.</span> <span class="typ">café · tapas</span> <span class="typ">⭐ 5,0 · ~25 €</span> Kjældgaard Café — Torvet 3 (kelder) · 2,2 km · ouvre 11h (horaires à confirmer) <a class="maps" aria-label="Ouvrir dans Google Maps" href="https://www.google.com/maps/search/?api=1&query=Kj%C3%A6ldgaard%20Caf%C3%A9%20Torvet%203%20Ribe" target="_blank" style="font-size:13px;min-height:44px;display:inline-flex;align-items:center">📍</a></summary>
-    <div class="rbody">Sert à : le déjeuner du 5/1 (arrivée Ribe) ou de repli 6-7/1. Café dans la cave du Porsborg (1500) sur le Torvet : tapas, cava, menu du jour. <b><span title="chiens bienvenus dans la café (annuaire DogFriendly.dk)" style="border-bottom:1px dotted var(--muted);cursor:help">« Hunde er velkomne i vores café »</span></b> (annuaire DogFriendly.dk officiel) — l'un des rares intérieurs chiennes de Ribe avec Quedens. Cave = attention à la rampe avec les chiennes. Ouvert de 11h (calendrier vaertshuse.dk) ; <b>appeler +45 23 34 16 77</b> pour les horaires du 5-7/1.</div>
+    <div class="rbody">Sert à : le déjeuner du 5/1 (arrivée Ribe) ou de repli 6-7/1. Café dans la cave du Porsborg (1500) sur le Torvet : tapas, cava, menu du jour. <b><span title="chiens bienvenus dans la café (annuaire DogFriendly.dk)" style="border-bottom:1px dotted var(--muted);cursor:help">« Hunde er velkomne i vores café »</span></b> (annuaire DogFriendly.dk officiel) — l'un des rares intérieurs chiennes de Ribe avec Quedens. Cave = attention à la rampe avec les chiennes. Ouvert de 11h (calendrier vaertshuse.dk) ; <b>appeler +45 23 34 16 77</b> pour les horaires du 5-7/1.
+      <iframe src="https://www.google.com/maps?q=Kj%C3%A6ldgaard%20Caf%C3%A9%20Torvet%203%20Ribe&z=15&output=embed" width="100%" height="130" style="border:0;border-radius:8px;margin-top:8px" loading="lazy" title="Carte — Kjældgaard Café"></iframe>
+    </div>
   </details>
 
   <div class="ok">Les 4 résas à faire avant le départ sont signalées 📞 dans chaque tuile. Terrasses des autres : arriver avant 19h30.</div>
@@ -531,7 +569,7 @@
     <div class="warn">• <b>Skate sur Peblinge Sø</b> (tendance TikTok) : seulement si la ville déclare le lac gelé — rare ces dernières années, à vérifier sur X le matin.<br><a class="vid" aria-label="Vidéo (s’ouvre dans un nouvel onglet)" href="https://www.tiktok.com/@dashakofman/video/7215278288472739114" target="_blank" rel="noopener">🎬 lac gelé de Cph</a></div>
   </div>
 
-  <details class="city" open>
+  <details class="city" open data-gcity="bremen">
     <summary>🇩🇪 Brême <span class="dist">sam 29/12 → dim 30/12 · B&B Altstadt</span></summary>
     <div class="cbody">
       <div class="h3" data-cat="infos"><span aria-hidden="true">⚠</span> À savoir / alertes</div>
@@ -555,7 +593,7 @@
     </div>
   </details>
 
-  <details class="city" open>
+  <details class="city" open data-gcity="odense">
     <summary>🇩🇰 Odense <span class="dist">dim 30/12 → lun 1/1 · Airbnb ~5 km du centre</span></summary>
     <div class="cbody">
       <div class="h3" data-cat="infos"><span aria-hidden="true">⚠</span> À savoir / alertes</div>
@@ -583,7 +621,7 @@
     </div>
   </details>
 
-  <details class="city" open>
+  <details class="city" open data-gcity="cpgh">
     <summary>🇩🇰 Copenhague <span class="dist">mer 2/1 → ven 4/1 · Adina, Amerika Plads 7</span> <a class="vid ig" aria-label="Vidéo (s’ouvre dans un nouvel onglet)" href="https://www.instagram.com/p/DbWmoGjjE_B/?img_index=9" target="_blank" rel="noopener">📸 guide des chiens de Cph — IG</a></summary>
     <div class="cbody">
       <div class="h3" data-cat="infos"><span aria-hidden="true">⚠</span> À savoir / alertes</div>
@@ -615,7 +653,7 @@
     </div>
   </details>
 
-  <details class="city" open>
+  <details class="city" open data-gcity="ribe">
     <summary>🇩🇰 Ribe <span class="dist">ven 5/1 → dim 7/1 · Sommerhus, Tulipanvej 6</span> <a class="vid ig" aria-label="Vidéo (s’ouvre dans un nouvel onglet)" href="https://www.instagram.com/p/Delu1QRiF0J/?img_index=7" target="_blank" rel="noopener">📸 Ribe avec chiens — IG</a></summary>
     <div class="cbody">
       <div class="h3" data-cat="infos"><span aria-hidden="true">⚠</span> À savoir / alertes</div>
@@ -712,8 +750,18 @@
   </div>
 </section>
 
+<div class="card urgent">
+  <h2><span aria-hidden="true">🆘</span> Urgences — si gros souci</h2>
+  <div class="act"><b><a href="tel:112">112</a></b> police · ambulance · incendie (partout)</div>
+  <div class="act"><b><a href="tel:1813">1813</a></b> médecin de garde · Copenhague</div>
+  <div class="act"><b><a href="tel:70110707">70 11 07 07</a></b> médecin de garde · Odense / Sud</div>
+  <div class="act"><b><a href="tel:116117">116 117</a></b> médecin d'appel 24/7 · Allemagne</div>
+  <div class="act"><b><a href="tel:+33549042424">+33 5 49 04 24 24</a></b> assistance Peugeot (depuis l'étranger)</div>
+  <div class="act"><b><a href="tel:+498920204000">+49 89 20 20 40 00</a></b> ADAC — panne · Allemagne</div>
+  <div class="act"><b><a href="tel:70108092">70 10 80 92</a></b> SOS Dansk Autohjælp — panne · Danemark</div>
+</div>
 <footer>Fichier hors-ligne · 0 connexion requise · généré le 27/12/2026</footer>
 </div>
-<script src="app.fa24e6a5.js" defer></script>
+<script src="app.ab8da6ff.js" defer></script>
 </body>
 </html>
