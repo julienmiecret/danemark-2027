@@ -92,4 +92,18 @@ svg text{fill:var(--fg)!important}
 .gate-card button:active{opacity:.8}
 .gate-err{color:var(--pink);font-size:13px;font-weight:600;margin:10px 0 0}
 @media(prefers-color-scheme:dark){.tab.on,.fchip.on,.gate-card button{color:#0a1216}}
-/* Météo par ville/date — slots .meteo-slot (vague suivante) */
+/* Météo par ville/date — slots .meteo-slot */
+.meteo-slot{
+  font-size:13px;
+  line-height:1.4;
+  color:var(--muted);
+  background:var(--svgbg);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:6px 10px;
+  margin-bottom:8px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.meteo-slot:empty{display:none}

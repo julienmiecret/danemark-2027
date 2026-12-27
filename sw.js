@@ -1,9 +1,7 @@
 // Service worker — Danemark 2026-2027 (PWA hors-ligne)
 // Généré par build.mjs — ne pas éditer directement.
-const VERSION = '17cd4972';
 const VERSION = 'ef303066';
 const CACHE = 'danemark2027-' + VERSION;
-const PRECACHE = ["./","index.html","styles.933c82a2.css","app.6e776bed.js","manifest.json","icon-192.png","icon-512.png"];
 const PRECACHE = ["./","index.html","styles.c2f7be9f.css","app.7281fe00.js","manifest.json","icon-192.png","icon-512.png"];
 
 self.addEventListener('install', (e) => {
@@ -24,6 +22,16 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Maps / TikTok / IG : réseau direct
+
+  // Open-Meteo (slots météo) : réseau d'abord, cache (clé = URL) en secours.
+  if (url.hostname === "api.open-meteo.com") {
+    e.respondWith(
+      fetch(req)
+        .then((res) => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); } return res; })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
 
   // Navigation : réseau d'abord (index.html change à chaque build → version
   // vue immédiatement), cache si hors-ligne.
