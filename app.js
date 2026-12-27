@@ -10,8 +10,8 @@ if (localStorage.getItem('dk2027gate') === '8513') {
   const gateErr = document.getElementById('gateerr');
   const gatePw = document.getElementById('gatepw');
   gatePw.focus();
-  document.getElementById('gateform').addEventListener('submit', (e) => {
-    e.preventDefault();
+  const tryCode = () => {
+    if (gatePw.value.length < 4) return;
     if (gatePw.value === '8513') {
       localStorage.setItem('dk2027gate', '8513');
       gate.remove();
@@ -20,6 +20,11 @@ if (localStorage.getItem('dk2027gate') === '8513') {
       gatePw.value = '';
       gatePw.focus();
     }
+  };
+  gatePw.addEventListener('input', tryCode);
+  document.getElementById('gateform').addEventListener('submit', (e) => {
+    e.preventDefault();
+    tryCode();
   });
 }
 
