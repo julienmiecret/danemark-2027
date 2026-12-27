@@ -70,7 +70,7 @@ circle[data-i]{cursor:pointer}
   .rest[open]>summary::after{content:"▴"}
   .rbody{padding:0 12px 10px;font-size:14px;border-top:1px solid var(--border)}
 svg text{fill:var(--fg)!important}
-  .svgbg{fill:var(--surface)}
+  .svgbg{fill:var(--svgbg)}
   a{color:var(--accent);text-decoration:underline;word-break:break-all}
 .traj{border:1px solid var(--border);border-radius:14px;margin:10px 0;background:var(--card);overflow:hidden}
 .traj>summary{padding:13px 12px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
