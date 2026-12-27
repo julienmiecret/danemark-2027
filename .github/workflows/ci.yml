@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Vérifier les fichiers
+        run: |
+          for f in index.html styles.css app.js sw.js manifest.json icon-192.png icon-512.png; do
+            test -s "$f" || { echo "MANQUANT: $f"; exit 1; }
+          done
+      - name: Syntaxe JS
+        run: node --check app.js && node --check sw.js
+      - name: Intégrité HTML
+        run: node -e '
+          const h = require("fs").readFileSync("index.html", "utf8");
+          const pairs = [["div",312],["section",7],["details",26]];
+          let ok = true;
+          for (const [tag, n] of pairs) {
+            const open = (h.match(new RegExp("<" + tag + "(?=[\s>])", "g")) || []).length;
+            const close = (h.match(new RegExp("</" + tag + ">", "g")) || []).length;
+            if (open !== close) { console.error(tag + ": " + open + " / " + close); ok = false; }
+            if (open !== n) { console.warn(tag + ": " + open + " (attendu " + n + ")"); }
+          }
+          if ((h.match(/<html/g) || []).length !== 1) { console.error("html: " + (h.match(/<html/g)||[]).length); ok = false; }
+          if (ok) console.log("HTML OK");
+          process.exit(ok ? 0 : 1);
+        '
+      - name: Manifeste JSON
+        run: node -e 'JSON.parse(require("fs").readFileSync("manifest.json","utf8")); console.log("manifest OK")'

@@ -1,91 +1,19 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>🇩🇰 Danemark — plan du voyage</title>
-<style>
-  :root{--fg:#1a1a1a;--muted:#777;--bg:#faf9f6;--card:#fff;--border:#e2e0da;--accent:#0b5fff;--orange:#e8590c;--green:#2b8a3e;--pink:#c2255c;--warn:#e8590c;--svgbg:#f7f6f3}
-@media(prefers-color-scheme:dark){:root{--fg:#e8e6e1;--muted:#9a978f;--bg:#17181a;--card:#222427;--border:#3a3d42;--accent:#6ea8fe;--orange:#ff922b;--green:#69db7c;--pink:#f06595;--warn:#ff922b;--svgbg:#1e2023}}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg);font-size:16px;line-height:1.5}
-  .wrap{max-width:640px;margin:0 auto;padding:10px 10px 60px}
-  header{padding:14px 4px 6px}
-  header h1{font-size:22px;margin:0}
-  header p{margin:4px 0 0;color:var(--muted);font-size:14px}
-  .tabs{position:sticky;top:0;z-index:10;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  .tab{flex:0 0 auto;border:1px solid var(--border);background:var(--card);border-radius:20px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer}
-  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  section{display:none}
-  section.on{display:block}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin:10px 0}
-  .card h2{font-size:17px;margin:0 0 8px}
-  .card h3{font-size:15px;margin:12px 0 6px}
-  table{width:100%;border-collapse:collapse;font-size:14px}
-  td,th{padding:7px 6px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left}
-  th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
-  .stop{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
-  .stop:last-child{border-bottom:0}
-  .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
-  .n.end{background:var(--green)}
-  .n.start{background:var(--green)}
-  .stop b{font-size:15px}
-  .stop .meta{font-size:13px;color:var(--muted)}
-  .pct{font-size:13px;font-weight:600;display:inline-block;margin-top:3px}
-  .pct.ok{background:rgba(25,135,84,.14);border:1px solid rgba(25,135,84,.6);border-radius:10px;padding:10px;font-size:14px;margin:8px 0;color:var(--fg)} .pct.crit{color:var(--warn)}
-  .warn{background:#fff4e6;border:1px solid #ffd8a8;border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
-  .ok{background:rgba(25,135,84,.14);border:1px solid rgba(25,135,84,.6);border-radius:10px;padding:10px;font-size:14px;margin:8px 0;color:var(--fg)}
-  .todo{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer}
-  .todo:last-child{border-bottom:0}
-  .box{flex:0 0 26px;height:26px;border:2px solid var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700;margin-top:1px}
-  .todo.done .box{background:var(--green);border-color:var(--green)}
-  .todo.done span{color:var(--muted);text-decoration:line-through}
-  .todo span{font-size:15px}
-  .todo .sub{font-size:13px;color:var(--muted)}
-  svg{width:100%;height:auto;display:block}
-.svgbg{fill:var(--svgbg)}
-circle[data-i]{cursor:pointer}
-  .big{font-size:20px;font-weight:700}
-  .chip{display:inline-block;background:#eef3ff;border:1px solid #c5d5ff;color:#0b5fff;border-radius:14px;padding:3px 10px;font-size:13px;font-weight:600;margin:2px 4px 2px 0}
-  .price{font-weight:700}
-  a{color:var(--accent)}
-  .qr{background:#fff;padding:6px;border-radius:8px;display:inline-block;margin:4px 8px 4px 0}
-  footer{margin-top:20px;color:var(--muted);font-size:12px;text-align:center}
-  .city{border:1px solid var(--border);border-radius:12px;margin:10px 0;background:var(--card)}
-  .city>summary{padding:13px 12px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
-  .city>summary::after{content:"▾";float:right;color:var(--muted)}
-  .city[open]>summary{border-bottom:1px solid var(--border)}
-  .city[open]>summary::after{content:"▴"}
-  .cbody{padding:4px 12px 10px}
-  .h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 2px;font-weight:700}
-  .act{padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
-  .cbody .h3:last-child+.act, .cbody .act:last-child{border-bottom:0}
-  .dist{color:var(--muted);font-size:12px;float:right;text-align:right}
-  .dog{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:10px;margin-right:6px;border:1px solid;white-space:nowrap}
-  .dog
-  .dog.ext{color:#b08800;border-color:#b08800}
-  .dog.no{color:#e03131;border-color:#e03131}
-  .danger{background:rgba(224,49,49,.08);border:1px solid rgba(224,49,49,.45);border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
-  .danger b{color:#e03131}
-  .fchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-  .fchip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer}
-  .fchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  .rest{border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--card)}
-  .rest>summary{padding:10px 12px;cursor:pointer;font-size:14px;font-weight:600}
-  .rest>summary::after{content:"▾";float:right;color:var(--muted)}
-  .rest[open]>summary::after{content:"▴"}
-  .rbody{padding:0 12px 10px;font-size:14px;border-top:1px solid var(--border)}
-svg text{fill:var(--fg)!important}
-  .svgbg{fill:var(--surface)}
-  a{color:var(--accent);text-decoration:underline;word-break:break-all}
-.traj{border:1px solid var(--border);border-radius:14px;margin:10px 0;background:var(--card);overflow:hidden}
-.traj>summary{padding:13px 12px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
-.traj>summary::after{content:"▾";float:right;color:var(--muted)}
-.traj[open]>summary{border-bottom:1px solid var(--border)}
-.traj[open]>summary::after{content:"▴"}
-.traj .card{margin:0;border:0;border-radius:0}
-.vid.ig{border-color:var(--pink);color:var(--pink)}
-.vid{display:inline-block;font-size:11px;font-weight:600;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:2px 8px;margin:2px 4px 0 0;color:var(--accent);text-decoration:none}
-.maplnk{display:inline-block;margin:4px 8px 4px 0;padding:6px 12px;border-radius:10px;border:1.5px solid var(--accent);color:var(--accent);font-size:13px;font-weight:600;text-decoration:none;word-break:break-all}
-</style></head><body>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🇩🇰 Danemark 2026-2027 — plan du voyage</title>
+<meta name="description" content="Plan du voyage Danemark 2026-2027 : itinéraire, recharge, parkings, restos chiens, activités. App installable, fonctionne hors-ligne.">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#0b5fff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Danemark 2027">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head></head><body>
 <div class="wrap">
 <header>
   <h1>🇩🇰 Danemark 2026-2027</h1>
@@ -506,57 +434,6 @@ svg text{fill:var(--fg)!important}
 
 <footer>Fichier hors-ligne · 0 connexion requise · généré le 27/12/2026</footer>
 </div>
-<script>
-document.querySelectorAll('.cpy').forEach(b=>b.addEventListener('click',()=>{
-  const t=b.dataset.c;
-  const done=()=>{const o=b.textContent;b.textContent='✓ copié';setTimeout(()=>b.textContent=o,1200);};
-  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>prompt('Copier :',t));
-  else prompt('Copier :',t);
-}));
-// filtres (Repas par ville, Activités par catégorie)
-document.querySelectorAll('.fchips').forEach(grp=>{
-  grp.querySelectorAll('.fchip').forEach(ch=>ch.addEventListener('click',()=>{
-    grp.querySelectorAll('.fchip').forEach(c=>c.classList.remove('on'));
-    ch.classList.add('on');
-    const f=ch.dataset.f, sec=grp.closest('section');
-    if(grp.id==='fCity'){
-      sec.querySelectorAll('.rest').forEach(r=>r.style.display=(f==='all'||r.dataset.city===f)?'':'none');
-      sec.querySelectorAll('.h3').forEach(hd=>hd.style.display=(f==='all'||hd.dataset.city===f)?'':'none');
-    } else {
-      sec.querySelectorAll('.act, .danger, .ok').forEach(a=>a.style.display=(f==='all'||(a.dataset.cat||'')===f)?'':'none');
-      sec.querySelectorAll('.h3').forEach(hd=>hd.style.display=(f==='all'||hd.dataset.cat===f)?'':'none');
-    }
-  }));
-});
 
-// map clickable (même data que la liste)
-const MAP_TITLES=["Départ — Flémalle","Eupen — Rotenberg 12 (km 47)","IONITY Remscheid Ost (km 158)","IONITY Swiss Sense — Kamen (km 221)","IONITY Dammer Berge West (km 345)","B&B Hotel Bremen-Altstadt (1 nuit)","Airbnb Odense — Musvågevej 5C (2 nuits)","Adina Apartment Hotel Copenhague (3 nuits)","Sommerhus Ribe (3 nuits)"];
-const MAP_BODIES={"0":"Gros-Chêne, Ivoz-Ramet · départ 100 %","1":"<b>DRIVECO 200 kW</b> (4 pts) · <b>frontière BE/DE à 5 min</b><br>Arrivée 80 % → <b>100 % avant la frontière</b> (~7 min)<br><b>TEST CARTE ENTREPRISE</b>","2":"A1 Raststätte Remscheid · <b>6× IONITY 250-350 kW</b><br>Arrivée 54 % → recharge à 90 % (~18 min)<br>Secours : Remscheid West (E.ON 300 kW, même aire)","3":"A1 Autohof Kamen · <b>10× IONITY 350-400 kW</b><br>Arrivée 64 % → top-up à 95 % (~10 min)<br>Secours : Lichtendorf Nord (~15 km)","4":"A1 Raststätte Holdorf · <b>6× IONITY 250-350 kW</b><br>Arrivée 43 % → top-up à 60 % (~8 min) + pause WC<br>Secours : Ahrensfeld West (4×400 kW, ~15 km avant)","5":"Faulenstraße 45, Brême · parking hôtel 12 €/nuit · BREPARK Am Brill (600 m, 10 bornes)","6":"<b>Musvågevej 5C, 5210 Odense</b> (Tarup) · Parking gratuit · dépôt 1500 DKK espèces · 2 nuits","7":"Amerika Plads 7 · parking hôtel 290 DKK/j (borne à confirmer) ou Jeudan 150 m (max 360 DKK + 221 Clever 22 kW)","8":"Tulipanvej 6 · parking gratuit 4-5 pl. + borne sur place (à confirmer) · P-Nord 1,5 km (48h gratuit + 22 kW)"};
-const mapMarks=[...document.querySelectorAll('circle[data-i]')];
-const mapInfo=document.getElementById('mapInfo');
-mapMarks.forEach(m=>m.addEventListener('click',()=>{
-  mapMarks.forEach(x=>x.setAttribute('stroke-width',2));
-  m.setAttribute('stroke-width',5);
-  mapInfo.innerHTML='ⓘ '+MAP_BODIES[m.dataset.i];
-}));
-// tabs
-const tabs=[...document.querySelectorAll('.tab')];
-tabs.forEach(t=>t.addEventListener('click',()=>{
-  tabs.forEach(x=>x.classList.remove('on'));t.classList.add('on');
-  document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
-  document.getElementById(t.dataset.s).classList.add('on');
-  window.scrollTo({top:0,behavior:'smooth'});
-}));
-// todos (persistés sur l'appareil)
-const done=new Set(JSON.parse(localStorage.getItem('dk2027')||'[]'));
-document.querySelectorAll('.todo').forEach(t=>{
-  if(done.has(t.dataset.k)||t.dataset.done==='1') t.classList.add('done'), t.querySelector('.box').textContent='✓';
-  t.addEventListener('click',()=>{
-    t.classList.toggle('done');
-    t.querySelector('.box').textContent = t.classList.contains('done') ? '✓' : '';
-    if(t.classList.contains('done')) done.add(t.dataset.k); else done.delete(t.dataset.k);
-    localStorage.setItem('dk2027', JSON.stringify([...done]));
-  });
-});
-</script>
+  <script src="app.js" defer></script>
 </body></html>
