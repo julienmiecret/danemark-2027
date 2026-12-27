@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/lighthouserc",
+  "ci": {
+    "assert": {
+      "assertions": {
+        "performance": ["error", { "minScore": 0.8 }],
+        "accessibility": ["error", { "minScore": 0.9 }],
+        "pwa": ["warn", { "minScore": 0.8 }],
+        "best-practices": ["error", { "minScore": 0.8 }],
+        "viewport": "error",
+        "document-title": "error",
+        "html-has-lang": "error"
+      }
+    }
+  }
+}
