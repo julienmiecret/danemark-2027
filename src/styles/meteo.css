@@ -1,1 +1,15 @@
-/* Météo par ville/date — slots .meteo-slot (vague suivante) */
+/* Météo par ville/date — slots .meteo-slot */
+.meteo-slot{
+  font-size:13px;
+  line-height:1.4;
+  color:var(--muted);
+  background:var(--svgbg);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:6px 10px;
+  margin-bottom:8px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.meteo-slot:empty{display:none}
