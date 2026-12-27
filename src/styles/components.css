@@ -10,7 +10,6 @@ svg text{fill:var(--fg)!important}
 .vid{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:12.5px;font-weight:650;background:var(--accent-bg);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:10px;padding:10px 12px;min-height:44px;margin:3px 6px 3px 0;color:var(--accent);text-decoration:none;cursor:pointer}
 .vid:hover{box-shadow:var(--shadow);border-color:var(--accent)}
 .vid.ig{color:var(--pink);background:color-mix(in srgb,var(--pink) 7%,var(--card));border-color:color-mix(in srgb,var(--pink) 35%,transparent)}
-.cpy{display:inline-flex;align-items:center;justify-content:center}
 .maplnk{display:inline-flex;align-items:center;margin:6px 8px 6px 0;padding:11px 16px;border-radius:12px;border:1.5px solid var(--accent);color:var(--accent);font-size:13.5px;font-weight:650;text-decoration:none;word-break:break-all;background:var(--card);cursor:pointer;min-height:44px}
 .maplnk:hover{background:var(--accent-bg);box-shadow:var(--shadow)}
 

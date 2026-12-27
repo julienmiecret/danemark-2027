@@ -59,13 +59,6 @@ mapMarks.forEach(m=>m.addEventListener('click',()=>{
   m.setAttribute('stroke-width',5);
   mapInfo.innerHTML='ⓘ '+MAP_BODIES[m.dataset.i];
 }));
-// boutons copier
-document.querySelectorAll('.cpy').forEach(b=>b.addEventListener('click',()=>{
-  const t=b.dataset.c;
-  const done=()=>{const o=b.textContent;b.textContent='✓ copié';setTimeout(()=>b.textContent=o,1200);};
-  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done,()=>prompt('Copier :',t));
-  else prompt('Copier :',t);
-}));
 // Météo (Open-Meteo, sans clé) — remplit les slots .meteo-slot
 // 1 seul fetch par (ville, date), timeout 8 s, slot masqué si indisponible.
 (function () {
