@@ -1,32 +1,41 @@
-.stop{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border)}
+/* ===== Minimap ===== */
+.minimap{margin:8px 0}
+.minimap svg{width:100%;height:auto;border-radius:12px;border:1px solid var(--border);display:block}
+.svgbg{fill:var(--svgbg)}
+circle[data-i]{cursor:pointer}
+circle[data-i]:hover{stroke:var(--accent);stroke-width:3}
+svg text{fill:var(--fg)!important}
+
+/* ===== Video / IG links ===== */
+.vid{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:12.5px;font-weight:650;background:var(--accent-bg);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:10px;padding:10px 12px;min-height:44px;margin:3px 6px 3px 0;color:var(--accent);text-decoration:none;cursor:pointer}
+.vid:hover{box-shadow:var(--shadow);border-color:var(--accent)}
+.vid.ig{color:var(--pink);background:color-mix(in srgb,var(--pink) 7%,var(--card));border-color:color-mix(in srgb,var(--pink) 35%,transparent)}
+.cpy{display:inline-flex;align-items:center;justify-content:center}
+.maplnk{display:inline-flex;align-items:center;margin:6px 8px 6px 0;padding:11px 16px;border-radius:12px;border:1.5px solid var(--accent);color:var(--accent);font-size:13.5px;font-weight:650;text-decoration:none;word-break:break-all;background:var(--card);cursor:pointer;min-height:44px}
+.maplnk:hover{background:var(--accent-bg);box-shadow:var(--shadow)}
+
+/* ===== Recharge stops ===== */
+.stop{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--border)}
 .stop:last-child{border-bottom:0}
-.n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.n{flex:0 0 36px;height:36px;border-radius:50%;background:var(--orange);color:#fff;font-weight:750;display:flex;align-items:center;justify-content:center;font-size:16px}
 .n.end{background:var(--green)}
 .n.start{background:var(--green)}
 .stop b{font-size:15px}
 .stop .meta{font-size:13px;color:var(--muted)}
-.pct{font-size:13px;font-weight:600;display:inline-block;margin-top:3px}
-.pct.ok{background:rgba(25,135,84,.14);border:1px solid rgba(25,135,84,.6);border-radius:10px;padding:10px;font-size:14px;margin:8px 0;color:var(--fg)} .pct.crit{color:var(--warn)}
-.warn{background:color-mix(in srgb,var(--warn) 10%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 45%,var(--card));border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
-.ok{background:color-mix(in srgb,var(--green) 10%,var(--card));border:1px solid color-mix(in srgb,var(--green) 45%,var(--card));border-radius:10px;padding:10px;font-size:14px;margin:8px 0;color:var(--fg)}
-.big{font-size:20px;font-weight:700}
-.chip{display:inline-block;background:var(--accent-bg);border:1px solid var(--accent);color:var(--accent);border-radius:14px;padding:3px 10px;font-size:13px;font-weight:600;margin:2px 4px 2px 0}
-.price{font-weight:700}
-a{color:var(--accent);text-decoration:underline;word-break:break-all}
+.pct{font-size:13px;font-weight:650;display:inline-block;margin-top:4px}
+.pct.ok{background:color-mix(in srgb,var(--green) 10%,var(--card));border:1px solid color-mix(in srgb,var(--green) 40%,transparent);border-radius:10px;padding:10px 12px;font-size:13.5px;margin:8px 0;color:var(--fg)}
+.pct.crit{color:var(--warn)}
+
+/* ===== Restaurant details ===== */
+.rest summary{gap:8px;font-weight:650;font-size:14.5px}
+.rest summary b{font-weight:750}
+.typ{font-size:12px;color:var(--muted);font-weight:500;font-style:italic}
+.rbody{padding:4px 16px 14px;font-size:14px;border-top:1px solid var(--border)}
+.cbody{padding:6px 16px 12px}
+.cbody .h3:last-child+.act,.cbody .act:last-child{border-bottom:0}
+
+/* ===== City illustration ===== */
+.cityillus{width:100%;max-width:300px;height:auto;border-radius:12px;margin:8px 0 6px;border:1px solid var(--border)}
+
+/* ===== Misc ===== */
 .qr{background:#fff;padding:6px;border-radius:8px;display:inline-block;margin:4px 8px 4px 0}
-.cbody{padding:4px 12px 10px}
-.h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 2px;font-weight:700}
-.act{padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
-.cbody .h3:last-child+.act, .cbody .act:last-child{border-bottom:0}
-.dist{color:var(--muted);font-size:12px;float:right;text-align:right}
-.dog{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;margin-right:6px;border:1px solid;white-space:nowrap}
-.dog.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 55%,var(--card))}
-.dog.ext{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 55%,var(--card))}
-.dog.no{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 55%,var(--card))}
-.danger{background:color-mix(in srgb,var(--danger) 8%,var(--card));border:1px solid color-mix(in srgb,var(--danger) 45%,var(--card));border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
-.danger b{color:var(--danger)}
-.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-.fchip{font-size:13px;font-weight:600;padding:10px 14px;border-radius:16px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;min-height:44px}
-.fchip.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.tab.on, .fchip.on, .maplnk:hover, .cpy:hover{border-color:var(--accent)}
-.rbody{padding:0 12px 10px;font-size:14px;border-top:1px solid var(--border)}
