@@ -5,9 +5,8 @@
       "assertions": {
         "performance": ["error", { "minScore": 0.8 }],
         "accessibility": ["error", { "minScore": 0.9 }],
+        "pwa": ["error", { "minScore": 0.8 }],
         "best-practices": ["error", { "minScore": 0.8 }],
-        "service-worker": "error",
-        "installable": "warn",
         "viewport": "error",
         "document-title": "error",
         "html-has-lang": "error"
