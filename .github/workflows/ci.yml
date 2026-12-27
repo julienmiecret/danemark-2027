@@ -20,7 +20,7 @@ jobs:
       - name: Intégrité HTML
         run: node -e '
           const h = require("fs").readFileSync("index.html", "utf8");
-          const pairs = [["div",312],["section",7],["details",26]];
+          const pairs = [["div",275],["section",6],["details",26]];
           let ok = true;
           for (const [tag, n] of pairs) {
             const open = (h.match(new RegExp("<" + tag + "(?=[\s>])", "g")) || []).length;

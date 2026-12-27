@@ -18,9 +18,9 @@ Chaque push sur `main` met le site à jour en ~1 min.
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Markup seul (6 onglets, ~91 Ko) |
+| `index.html` | Markup seul (5 onglets, ~88 Ko) |
 | `styles.css` | Thème clair/sombre, composants |
-| `app.js` | Onglets, filtres, checklists (localStorage), boutons copier |
+| `app.js` | Onglets, filtres, carte SVG interactive, boutons copier |
 | `sw.js` | Service worker : précache + hors-ligne (versionné) |
 | `manifest.json` | PWA : nom, icônes, standalone |
 | `.github/workflows/ci.yml` | Vérifie l'intégrité HTML/JS à chaque push |

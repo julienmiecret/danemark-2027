@@ -38,14 +38,3 @@ tabs.forEach(t=>t.addEventListener('click',()=>{
   document.getElementById(t.dataset.s).classList.add('on');
   window.scrollTo({top:0,behavior:'smooth'});
 }));
-// todos (persistés sur l'appareil)
-const done=new Set(JSON.parse(localStorage.getItem('dk2027')||'[]'));
-document.querySelectorAll('.todo').forEach(t=>{
-  if(done.has(t.dataset.k)||t.dataset.done==='1') t.classList.add('done'), t.querySelector('.box').textContent='✓';
-  t.addEventListener('click',()=>{
-    t.classList.toggle('done');
-    t.querySelector('.box').textContent = t.classList.contains('done') ? '✓' : '';
-    if(t.classList.contains('done')) done.add(t.dataset.k); else done.delete(t.dataset.k);
-    localStorage.setItem('dk2027', JSON.stringify([...done]));
-  });
-});

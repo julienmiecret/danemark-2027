@@ -29,13 +29,6 @@
   .pct.ok{background:rgba(25,135,84,.14);border:1px solid rgba(25,135,84,.6);border-radius:10px;padding:10px;font-size:14px;margin:8px 0;color:var(--fg)} .pct.crit{color:var(--warn)}
   .warn{background:#fff4e6;border:1px solid #ffd8a8;border-radius:10px;padding:10px;font-size:14px;margin:8px 0}
   .ok{background:rgba(25,135,84,.14);border:1px solid rgba(25,135,84,.6);border-radius:10px;padding:10px;font-size:14px;margin:8px 0;color:var(--fg)}
-  .todo{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border);cursor:pointer}
-  .todo:last-child{border-bottom:0}
-  .box{flex:0 0 26px;height:26px;border:2px solid var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:700;margin-top:1px}
-  .todo.done .box{background:var(--green);border-color:var(--green)}
-  .todo.done span{color:var(--muted);text-decoration:line-through}
-  .todo span{font-size:15px}
-  .todo .sub{font-size:13px;color:var(--muted)}
   svg{width:100%;height:auto;display:block}
 .svgbg{fill:var(--svgbg)}
 circle[data-i]{cursor:pointer}
