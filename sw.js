@@ -1,5 +1,5 @@
 // Service worker — Danemark 2026-2027 (PWA hors-ligne)
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'danemark2027-' + VERSION;
 const PRECACHE = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 

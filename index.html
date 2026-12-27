@@ -13,11 +13,25 @@
 <meta name="apple-mobile-web-app-title" content="Danemark 2027">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-</head></head><body>
+<meta name="build-version" content="14">
+</head>
+<body>
+<div id="gate" class="gate">
+  <form id="gateform" novalidate>
+    <div class="gate-card">
+      <h1>🔒 🇩🇰</h1>
+      <p>Site réservé au groupe du voyage</p>
+      <input id="gatepw" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="Code" required>
+      <button type="submit">Entrer</button>
+      <p id="gateerr" class="gate-err" hidden>Code incorrect — réessaie</p>
+    </div>
+  </form>
+</div>
 <div class="wrap">
 <header>
   <h1>🇩🇰 Danemark 2026-2027</h1>
   <p>29 déc → mi-janv · Peugeot E-308 · 6 adultes + 2 chiens · groupe d'amis</p>
+  <div class="ver" id="ver" hidden></div>
 </header>
 
 <div class="tabs">

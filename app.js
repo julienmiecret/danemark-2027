@@ -1,3 +1,28 @@
+// version de build (en haut à droite du header)
+const metaVer=document.querySelector('meta[name="build-version"]'), verEl=document.getElementById('ver');
+if(metaVer&&verEl){verEl.textContent='Dernière MAJ #'+metaVer.content;verEl.hidden=false;}
+// boutons copier
+// ---- porte mot de passe (1× par appareil) ----
+const gate = document.getElementById('gate');
+if (localStorage.getItem('dk2027gate') === '8513') {
+  gate.remove();
+} else {
+  const gateErr = document.getElementById('gateerr');
+  const gatePw = document.getElementById('gatepw');
+  gatePw.focus();
+  document.getElementById('gateform').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (gatePw.value === '8513') {
+      localStorage.setItem('dk2027gate', '8513');
+      gate.remove();
+    } else {
+      gateErr.hidden = false;
+      gatePw.value = '';
+      gatePw.focus();
+    }
+  });
+}
+
 document.querySelectorAll('.cpy').forEach(b=>b.addEventListener('click',()=>{
   const t=b.dataset.c;
   const done=()=>{const o=b.textContent;b.textContent='✓ copié';setTimeout(()=>b.textContent=o,1200);};
