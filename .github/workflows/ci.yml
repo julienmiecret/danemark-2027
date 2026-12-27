@@ -14,11 +14,14 @@ jobs:
         with: { node-version: 22 }
       - name: Vérifier les fichiers source
         run: |
-          for f in index.html styles.css app.js sw.template.js manifest.json icon-192.png icon-512.png; do
+          for f in build.mjs sw.template.js manifest.json icon-192.png icon-512.png \
+            src/head.html src/gate.html src/header.html src/tabs.html src/footer.html \
+            src/styles/tokens.css src/scripts/gate.js; do
             test -s "$f" || { echo "MANQUANT: $f"; exit 1; }
           done
+          ls src/sections/*.html >/dev/null || { echo "MANQUANT: src/sections/ (vide)"; exit 1; }
       - name: Syntaxe JS
-        run: node --check app.js && node --check sw.template.js
+        run: node --check app.js && node --check sw.js && node --check sw.template.js
       - name: Intégrité HTML
         run: |
           node - <<'NODE'
@@ -29,7 +32,8 @@ jobs:
             && c(/<section/g) === c(/<\/section>/g)
             && c(/<details/g) === c(/<\/details>/g);
           if (!ok) {
-            console.error("div:", c(/<div(?=[\s>])/g), "/", c(/<\/div>/g),
+            console.error("html:", c(/<html/g),
+              "· div:", c(/<div(?=[\s>])/g), "/", c(/<\/div>/g),
               "· section:", c(/<section/g), "/", c(/<\/section>/g),
               "· details:", c(/<details/g), "/", c(/<\/details>/g));
             process.exit(1);
