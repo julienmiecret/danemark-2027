@@ -30,6 +30,11 @@ section.on{display:block;animation:rise .25s ease}
 .card h2{font-size:17.5px;line-height:1.35;font-weight:750;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
 .card h3{font-size:15px;font-weight:650;margin:14px 0 8px}
 
+/* ===== Étape séjour (s1) ===== */
+.etap{border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:12px;padding:10px 14px;margin:10px 0;background:color-mix(in srgb,var(--accent) 4%,var(--card))}
+.etap-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15.5px;margin-bottom:4px}
+.etap-l{font-size:14px;color:var(--fg);padding:2px 0 2px 14px}
+
 /* ===== Tables (responsive : scroll interne, jamais de débordement de page) ===== */
 table{display:block;width:100%;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:14px;margin:8px 0}
 td,th{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left;white-space:nowrap}
@@ -46,8 +51,10 @@ details[open]>summary{border-bottom:1px solid var(--border)}
 summary .dist{font-size:12px;color:var(--muted);font-weight:500}
 
 /* ===== Activity lines ===== */
-.act{padding:9px 0;border-bottom:1px solid var(--border);font-size:14.5px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.act{padding:9px 2px 9px 14px;border-bottom:1px solid var(--border);font-size:14.5px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;position:relative}
+.act::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;border-radius:2px;background:color-mix(in srgb,var(--accent) 30%,transparent)}
 .act:last-child{border-bottom:0}
+.act:last-child::before{display:none}
 .dist{color:var(--muted);font-size:12px;float:right;text-align:right}
 .h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 4px;font-weight:750}
 
