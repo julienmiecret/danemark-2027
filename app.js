@@ -134,4 +134,51 @@ mapMarks.forEach(m=>m.addEventListener('click',()=>{
       list.forEach((s) => { if (!s.dataset.done) render(s, d); });
     }).catch(() => hide(list));
   });
+
+  // Widget météo (header) : prévision sur tout le séjour de la ville choisie
+  const chipGrp = document.getElementById('wChips');
+  const wT = document.getElementById('wT'), wV = document.getElementById('wV'), wP = document.getElementById('wP');
+  if (chipGrp && wT && wV && wP) {
+    const STAY = {
+      Bremen: ['2026-12-29', '2026-12-30'],
+      Odense: ['2026-12-30', '2027-01-02'],
+      Copenhague: ['2027-01-02', '2027-01-05'],
+      Ribe: ['2027-01-05', '2027-01-08']
+    };
+    const chipSel = () => chipGrp.querySelector('.wchip.on')?.dataset.w || 'Bremen';
+    const loadWidget = async (city) => {
+      wT.textContent = wV.textContent = wP.textContent = '…';
+      const [lat, lon] = COORDS[city];
+      const [d0, d1] = STAY[city] || STAY.Bremen;
+      const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max' +
+        '&timezone=auto&start_date=' + d0 + '&end_date=' + d1;
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 8000);
+      try {
+        const r = await fetch(url, { signal: ctl.signal });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json();
+        const d = j.daily;
+        const tmin = Math.min.apply(null, d.temperature_2m_min.map(Math.round));
+        const tmax = Math.max.apply(null, d.temperature_2m_max.map(Math.round));
+        const wind = d.wind_speed_10m_max.map(Math.round);
+        const wavg = Math.round(wind.reduce((a, b) => a + b, 0) / wind.length);
+        const prec = Math.round(d.precipitation_sum.reduce((a, b) => a + (b || 0), 0) * 10) / 10;
+        wT.textContent = tmin + '° → ' + tmax + '° C';
+        wV.textContent = wavg + ' km/h';
+        wP.textContent = prec + ' mm';
+      } catch {
+        wT.textContent = wV.textContent = wP.textContent = 'indispo (hors-ligne ?)';
+      } finally {
+        clearTimeout(t);
+      }
+    };
+    chipGrp.querySelectorAll('.wchip').forEach(ch => ch.addEventListener('click', () => {
+      chipGrp.querySelectorAll('.wchip').forEach(c => c.classList.remove('on'));
+      ch.classList.add('on');
+      loadWidget(ch.dataset.w);
+    }));
+    loadWidget(chipSel());
+  }
 })();
