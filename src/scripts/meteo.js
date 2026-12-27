@@ -37,7 +37,7 @@
     const [lat, lon] = COORDS[city];
     const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max' +
-      '&timezone=auto&start_date=' + date + '&forecast_days=1';
+      '&timezone=auto&start_date=' + date + '&end_date=' + date;
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), 8000);
     try {
