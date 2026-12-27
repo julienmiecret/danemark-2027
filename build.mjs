@@ -65,7 +65,7 @@ writeFileSync("index.html", h);
 // 5) sw.js depuis le template (le contenu change à chaque build →
 //    nouveau service worker installé, anciens caches purgés sur activate)
 const swT = readFileSync("sw.template.js", "utf8");
-const precache = ["./", "index.html", assets["styles.css"], assets["app.js"], "manifest.json", "icon-192.png", "icon-512.png"];
+const precache = ["./", "index.html", assets["styles.css"], assets["app.js"], "manifest.json", "icon-192.png", "icon-512.png", "assets/odense-guest.pdf"];
 const swVer = hash(JSON.stringify(precache));
 writeFileSync("sw.js", swT.split("__PRECACHE__").join(JSON.stringify(precache)).split("__VERSION__").join(swVer));
 

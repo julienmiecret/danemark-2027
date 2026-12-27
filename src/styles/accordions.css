@@ -1,15 +1,4 @@
-.city{border:1px solid var(--border);border-radius:12px;margin:12px 0;background:var(--card)}
-.city>summary{padding:13px 12px;font-weight:700;font-size:15px;cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center}
-.city>summary::after{content:"▾";margin-left:auto;color:var(--muted)}
-.city[open]>summary{border-bottom:1px solid var(--border)}
-.city[open]>summary::after{content:"▴"}
-.rest{border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--card)}
-.rest>summary{padding:10px 12px;cursor:pointer;font-size:14px;font-weight:600;min-height:44px;display:flex;align-items:center;gap:2px}
-.rest>summary::after{content:"▾";margin-left:auto;color:var(--muted);flex:0 0 auto}
-.rest[open]>summary::after{content:"▴"}
-.traj{border:1px solid var(--border);border-radius:14px;margin:12px 0;background:var(--card);overflow:hidden}
-.traj>summary{padding:13px 12px;font-weight:700;font-size:15px;cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center}
-.traj>summary::after{content:"▾";margin-left:auto;color:var(--muted)}
-.traj[open]>summary{border-bottom:1px solid var(--border)}
-.traj[open]>summary::after{content:"▴"}
-.traj .card{margin:0;border:0;border-radius:0}
+/* détails .city / .rest / .traj : bordures propres (le socle details gère le reste) */
+.traj>summary{font-size:15.5px}
+.traj .card{margin:0;border:0;border-radius:0;box-shadow:none}
+.rest summary{font-weight:650;font-size:14.5px}
