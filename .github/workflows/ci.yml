@@ -18,12 +18,13 @@ jobs:
       - name: Syntaxe JS
         run: node --check app.js && node --check sw.js
       - name: Intégrité HTML
-        run: node -e '
+        run: |
+          node - <<'NODE'
           const h = require("fs").readFileSync("index.html", "utf8");
           const pairs = [["div",278],["section",6],["details",26]];
           let ok = true;
           for (const [tag, n] of pairs) {
-            const open = (h.match(new RegExp("<" + tag + "(?=[\s>])", "g")) || []).length;
+            const open = (h.match(new RegExp("<" + tag + "(?=[\\s>])", "g")) || []).length;
             const close = (h.match(new RegExp("</" + tag + ">", "g")) || []).length;
             if (open !== close) { console.error(tag + ": " + open + " / " + close); ok = false; }
             if (open !== n) { console.warn(tag + ": " + open + " (attendu " + n + ")"); }
@@ -31,25 +32,29 @@ jobs:
           if ((h.match(/<html/g) || []).length !== 1) { console.error("html: " + (h.match(/<html/g)||[]).length); ok = false; }
           if (ok) console.log("HTML OK");
           process.exit(ok ? 0 : 1);
-        '
+          NODE
       - name: Manifeste JSON
         run: node -e 'JSON.parse(require("fs").readFileSync("manifest.json","utf8")); console.log("manifest OK")'
       - name: Horodater le site (meta build-version)
+        if: github.event_name == 'push'
         run: |
           git fetch origin main
           git checkout -q origin/main
           NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          node -e "
-            const fs = require('fs');
-            let h = fs.readFileSync('index.html', 'utf8');
-            const re = /<meta name=\"build-version\" content=\"[^\"]*\"/;
-            if (!re.test(h)) { console.error('meta build-version introuvable'); process.exit(1); }
-            h = h.replace(re, '<meta name=\"build-version\" content=\"' + process.argv[1] + '\"');
-            fs.writeFileSync('index.html', h);
-          " "$NOW"
-          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" add index.html
-          if git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "MAJ $NOW" 2>/dev/null; then
+          EXIST="$(node -e "console.log((require('fs').readFileSync('index.html','utf8').match(/build-version\" content=\"([^\"]+)\"/) || [])[1] || '')")"
+          AGE=$(( $(date -u -d "$NOW" +%s) - $(date -u -d "$EXIST" +%s) ))
+          if [ -z "$EXIST" ] || [ "$AGE" -gt 900 ]; then
+            node -e "
+              const fs = require('fs');
+              let h = fs.readFileSync('index.html', 'utf8');
+              const re = /<meta name=\"build-version\" content=\"[^\"]*\"/;
+              if (!re.test(h)) { console.error('meta build-version introuvable'); process.exit(1); }
+              h = h.replace(re, '<meta name=\"build-version\" content=\"' + process.argv[1] + '\"');
+              fs.writeFileSync('index.html', h);
+            " "$NOW"
+            git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" add index.html
+            git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "MAJ $NOW"
             git push -q origin HEAD:main && echo "site horodaté : $NOW"
           else
-            echo "aucune mise à jour à pousser (déjà à jour ou push concurrent)"
+            echo "horodatage récent (AGE=${AGE}s), rien à faire"
           fi
