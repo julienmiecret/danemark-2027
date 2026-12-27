@@ -10,51 +10,56 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - name: Vérifier les fichiers
+      - name: Vérifier les fichiers source
         run: |
-          for f in index.html styles.css app.js sw.js manifest.json icon-192.png icon-512.png; do
+          for f in index.html styles.css app.js sw.template.js manifest.json icon-192.png icon-512.png; do
             test -s "$f" || { echo "MANQUANT: $f"; exit 1; }
           done
       - name: Syntaxe JS
-        run: node --check app.js && node --check sw.js
+        run: node --check app.js && node --check sw.template.js
       - name: Intégrité HTML
         run: |
           node - <<'NODE'
           const h = require("fs").readFileSync("index.html", "utf8");
-          const pairs = [["div",278],["section",6],["details",26]];
-          let ok = true;
-          for (const [tag, n] of pairs) {
-            const open = (h.match(new RegExp("<" + tag + "(?=[\\s>])", "g")) || []).length;
-            const close = (h.match(new RegExp("</" + tag + ">", "g")) || []).length;
-            if (open !== close) { console.error(tag + ": " + open + " / " + close); ok = false; }
-            if (open !== n) { console.warn(tag + ": " + open + " (attendu " + n + ")"); }
+          const c = (re) => (h.match(re) || []).length;
+          let ok = c(/<html/g) === 1
+            && c(/<div(?=[\s>])/g) === c(/<\/div>/g)
+            && c(/<section/g) === c(/<\/section>/g)
+            && c(/<details/g) === c(/<\/details>/g);
+          if (!ok) {
+            console.error("div:", c(/<div(?=[\s>])/g), "/", c(/<\/div>/g),
+              "· section:", c(/<section/g), "/", c(/<\/section>/g),
+              "· details:", c(/<details/g), "/", c(/<\/details>/g));
+            process.exit(1);
           }
-          if ((h.match(/<html/g) || []).length !== 1) { console.error("html: " + (h.match(/<html/g)||[]).length); ok = false; }
-          if (ok) console.log("HTML OK");
-          process.exit(ok ? 0 : 1);
+          console.log("HTML OK");
           NODE
       - name: Manifeste JSON
         run: node -e 'JSON.parse(require("fs").readFileSync("manifest.json","utf8")); console.log("manifest OK")'
-      - name: Horodater le site (meta build-version)
+      # ---- build + horodatage : une seule commit, push seulement si changements ----
+      - name: Build (hash de contenu) + horodatage + push
         if: github.event_name == 'push'
         run: |
-          git fetch origin main
-          git checkout -q origin/main
+          LAST="$(git log -1 --pretty=%s)"
+          if [[ "$LAST" == build:* ]]; then
+            echo "commit de build → rien à refaire (anti-boucle)"
+            exit 0
+          fi
+          node build.mjs
           NOW="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-          EXIST="$(node -e "console.log((require('fs').readFileSync('index.html','utf8').match(/build-version\" content=\"([^\"]+)\"/) || [])[1] || '')")"
-          AGE=$(( $(date -u -d "$NOW" +%s) - $(date -u -d "$EXIST" +%s) ))
-          if [ -z "$EXIST" ] || [ "$AGE" -gt 900 ]; then
-            node -e "
-              const fs = require('fs');
-              let h = fs.readFileSync('index.html', 'utf8');
-              const re = /<meta name=\"build-version\" content=\"[^\"]*\"/;
-              if (!re.test(h)) { console.error('meta build-version introuvable'); process.exit(1); }
-              h = h.replace(re, '<meta name=\"build-version\" content=\"' + process.argv[1] + '\"');
-              fs.writeFileSync('index.html', h);
-            " "$NOW"
-            git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" add index.html
-            git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "MAJ $NOW"
-            git push -q origin HEAD:main && echo "site horodaté : $NOW"
+          node -e "
+            const fs = require('fs');
+            let h = fs.readFileSync('index.html', 'utf8');
+            h = h.replace(/<meta name=\"build-version\" content=\"[^\"]*\"/, '<meta name=\"build-version\" content=\"' + process.argv[1] + '\"');
+            fs.writeFileSync('index.html', h);
+          " "$NOW"
+          echo "horodatage → $NOW"
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add -A
+            git commit -q -m "build : assets versionnés + MAJ $NOW"
+            git push -q origin HEAD:main && echo "build poussé"
           else
-            echo "horodatage récent (AGE=${AGE}s), rien à faire"
+            echo "aucun changement, rien à pousser"
           fi
