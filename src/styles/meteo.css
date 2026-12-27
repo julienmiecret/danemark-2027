@@ -3,10 +3,10 @@
   font-size:13px;
   line-height:1.4;
   color:var(--muted);
-  background:var(--svgbg);
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:6px 10px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 8%,var(--card)),color-mix(in srgb,var(--accent-2) 8%,var(--card)));
+  border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);
+  border-radius:10px;
+  padding:8px 12px;
   margin-bottom:8px;
   white-space:nowrap;
   overflow:hidden;
