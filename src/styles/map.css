@@ -7,7 +7,9 @@ svg text{fill:var(--fg)!important}
 /* ===== Minimap ===== */
 .minimap{margin:10px 0}
 .minimap svg{width:100%;height:auto;border-radius:12px;border:1px solid var(--border);display:block}
-.mapscroll{max-height:440px;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+.mapscroll{max-height:440px;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px;touch-action:none;user-select:none}
+.mapctl{display:flex;gap:8px;margin-top:8px}
+.mapctl .fchip{padding:8px 16px;font-size:16px;flex:0 0 auto}
 .mapscroll svg{min-width:780px}
 circle[data-i]{cursor:pointer}
 circle[data-i]:hover{stroke:var(--accent);stroke-width:3}
