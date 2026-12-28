@@ -156,7 +156,10 @@ svg text{fill:var(--fg)!important}
 .tile .trow{display:flex;gap:8px;align-items:baseline;font-size:13.5px;flex-wrap:wrap}
 .tlabel{flex:0 0 44px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
 .tinfo{font-size:13px;color:var(--fg);margin-top:6px;padding-top:8px;border-top:1px solid var(--border);line-height:1.55}
-.tilemap{pointer-events:none;opacity:.85}
+.tilemap{height:150px!important;opacity:.95}
+.mapgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0}
+.mapgrid b{font-size:13.5px}
+@media(max-width:560px){.mapgrid{grid-template-columns:1fr}}
 /* détails .city / .rest / .traj : bordures propres (le socle details gère le reste) */
 .traj>summary{font-size:15.5px}
 .traj .card{margin:0;border:0;border-radius:0;box-shadow:none}
