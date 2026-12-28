@@ -1,8 +1,8 @@
 // Service worker — Danemark 2026-2027 (PWA hors-ligne)
 // Généré par build.mjs — ne pas éditer directement.
-const VERSION = '54c26290';
+const VERSION = 'fd093b41';
 const CACHE = 'danemark2027-' + VERSION;
-const PRECACHE = ["./","index.html","styles.1f5c90ad.css","app.ab8da6ff.js","manifest.json","icon-192.png","icon-512.png","assets/odense-guest.pdf"];
+const PRECACHE = ["./","index.html","styles.7cb14bc8.css","app.df63f17d.js","manifest.json","icon-192.png","icon-512.png","assets/odense-guest.pdf"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
