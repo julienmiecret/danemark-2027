@@ -131,7 +131,7 @@ svg text{fill:var(--fg)!important}
 /* ===== Restaurant details ===== */
 .rest summary{gap:8px;font-weight:650;font-size:14.5px}
 .rest summary b{font-weight:750}
-.typ{font-size:12px;color:var(--muted);font-weight:500;font-style:italic}
+.typ{font-size:11px;color:var(--muted);font-weight:500;background:color-mix(in srgb,var(--muted) 12%,transparent);border-radius:20px;padding:1px 8px;white-space:nowrap}
 .rbody{padding:4px 16px 14px;font-size:14px;border-top:1px solid var(--border)}
 .cbody{padding:6px 16px 12px}
 .cbody .h3:last-child+.act,.cbody .act:last-child{border-bottom:0}
