@@ -17,25 +17,21 @@
   const city = inStay ? inStay[0] : (today < STAYS[0][1] ? 'bremen' : 'ribe');
   const start = inStay ? today : (today < STAYS[0][1] ? STAYS[0][1] : STAYS[STAYS.length - 1][2]);
   const addDays = (iso, n) => { const x = new Date(iso + 'T12:00:00'); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
-  const d0 = start, d1 = addDays(start, 1), d2 = addDays(start, 2);
+  const days = [start, addDays(start, 1), addDays(start, 2)];
+  const fmtD = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
   const [lat, lon, name] = COORDS[city];
   const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat + '&longitude=' + lon +
-    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto&start_date=' + d0 + '&end_date=' + d2;
+    '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto&start_date=' + days[0] + '&end_date=' + days[2];
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), 8000);
-  const fmt = (iso) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\.$/, '');
   fetch(url, { signal: ctl.signal }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((j) => {
     const dy = j.daily;
-    const rows = [
-      [dy.weather_code[0], '🌡️', dy.temperature_2m_min.map(Math.round).join('°→') + ' ' + dy.temperature_2m_max[0] + '°C'],
-      [null, '💧', dy.precipitation_sum.map((v) => Math.round(v || 0) + ' mm').join(' · ')],
-      [null, '💨', dy.wind_speed_10m_max.map(Math.round).join(' · ') + ' km/h']
-    ];
-    for (let i = 0; i < 3; i++) {
-      const el = document.getElementById('wL' + i);
-      const date = fmt([d0, d1, d2][i]);
-      el.textContent = name + ' ' + date + ' ' + (rows[i][0] != null ? (EMOJI[rows[i][0]] || '') + ' ' : '') + rows[i][1] + ' ' + rows[i][2];
-    }
+    // 3 lignes : température · pluie (avec icônes du temps) · vent — 3 jours
+    document.getElementById('wL0').textContent = name + ' ' + fmtD(days[0]) + '–' + fmtD(days[2]) + ' · 🌡️ ' +
+      days.map((_, i) => Math.round(dy.temperature_2m_min[i]) + '°→' + Math.round(dy.temperature_2m_max[i]) + '°').join(' · ');
+    document.getElementById('wL1').textContent = '💧 ' +
+      days.map((_, i) => (EMOJI[dy.weather_code[i]] || '') + ' ' + Math.round(dy.precipitation_sum[i] || 0) + ' mm').join(' · ');
+    document.getElementById('wL2').textContent = '💨 ' + dy.wind_speed_10m_max.map(Math.round).join(' · ') + ' km/h';
     box.hidden = false;
   }).catch(() => {}).finally(() => clearTimeout(t));
 })();
