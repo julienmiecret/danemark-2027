@@ -3,7 +3,7 @@ const metaVer=document.querySelector('meta[name="build-version"]'), verEl=docume
 if(metaVer&&verEl){const d=new Date(metaVer.content);verEl.textContent=!isNaN(d)?'MAJ '+d.toLocaleDateString('fr-FR')+' '+d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'MAJ '+metaVer.content;verEl.hidden=false;}
 // ---- porte mot de passe (1× par appareil) ----
 const gate = document.getElementById('gate');
-if (localStorage.getItem('dk2027gate') === '8513') {
+if (localStorage.getItem('dk2027gate') === '444719') {
   gate.remove();
 } else {
   const gateErr = document.getElementById('gateerr');
@@ -11,8 +11,8 @@ if (localStorage.getItem('dk2027gate') === '8513') {
   gatePw.focus();
   const tryCode = () => {
     if (gatePw.value.length < 4) return;
-    if (gatePw.value === '8513') {
-      localStorage.setItem('dk2027gate', '8513');
+    if (gatePw.value === '444719') {
+      localStorage.setItem('dk2027gate', '444719');
       gate.remove();
     } else {
       gateErr.hidden = false;
