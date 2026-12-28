@@ -4,7 +4,7 @@
 .gate-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;width:100%;max-width:300px;text-align:center}
 .gate-card h1{font-size:34px;margin:0 0 4px}
 .gate-card>p{color:var(--muted);font-size:14px;margin:0 0 14px}
-.gate-card input{width:100%;font-size:18px;text-align:center;letter-spacing:.35em;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--fg);outline:none;min-height:48px}
+.gate-card input{width:100%;font-size:18px;text-align:center;letter-spacing:.22em;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--fg);outline:none;min-height:48px}
 .gate-card input:focus{border-color:var(--accent)}
 .gate-card button{width:100%;margin-top:10px;padding:12px;font-size:15px;font-weight:600;border-radius:10px;border:none;background:var(--accent);color:#fff;cursor:pointer;min-height:48px}
 .gate-card button:active{opacity:.8}

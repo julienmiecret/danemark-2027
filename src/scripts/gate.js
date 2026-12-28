@@ -7,7 +7,7 @@ if (localStorage.getItem('dk2027gate') === '444719') {
   const gatePw = document.getElementById('gatepw');
   gatePw.focus();
   const tryCode = () => {
-    if (gatePw.value.length < 4) return;
+    if (gatePw.value.length < 6) return;
     if (gatePw.value === '444719') {
       localStorage.setItem('dk2027gate', '444719');
       gate.remove();
