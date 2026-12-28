@@ -13,3 +13,7 @@
   text-overflow:ellipsis;
 }
 .meteo-slot:empty{display:none}
+
+/* Météo 3 jours sous le titre : 3 lignes (temp / pluie / vent) de la ville du jour */
+.wmini{margin:8px 0 0;display:flex;flex-direction:column;gap:2px}
+.wmini-l{font-size:13px;color:var(--fg);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 8%,transparent),color-mix(in srgb,var(--accent-2) 8%,transparent));border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:10px;padding:5px 10px}

@@ -20,8 +20,8 @@
     const destGrp = sec.querySelector('.fchips[data-cities]');
     const catGrp = sec.querySelector('.fchips[data-cats]');
     if (!destGrp && !catGrp) return;
-    const destChips = destGrp ? Array.from(destGrp.querySelectorAll('.fchip')) : [];
-    const catChips = catGrp ? Array.from(catGrp.querySelectorAll('.fchip')) : [];
+    const destChips = destGrp ? Array.from(destGrp.querySelectorAll('.fchip[data-city]')) : [];
+    const catChips = catGrp ? Array.from(catGrp.querySelectorAll('.fchip[data-cat]')) : [];
     const destEls = Array.from(sec.querySelectorAll('[data-gcity]'));
     const cityEls = Array.from(sec.querySelectorAll('[data-city]')).filter((el) => !el.classList.contains('meteo-slot') && !el.closest('.fchips'));
     const catEls = Array.from(sec.querySelectorAll('[data-cat]')).filter((el) => !el.closest('.fchips'));

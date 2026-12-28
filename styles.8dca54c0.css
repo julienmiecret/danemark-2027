@@ -152,6 +152,7 @@ svg text{fill:var(--fg)!important}
 .tile .trow{display:flex;gap:8px;align-items:baseline;font-size:13.5px;flex-wrap:wrap}
 .tlabel{flex:0 0 44px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
 .tinfo{font-size:13px;color:var(--fg);margin-top:6px;padding-top:8px;border-top:1px solid var(--border);line-height:1.55}
+.tilemap{pointer-events:none;opacity:.85}
 /* détails .city / .rest / .traj : bordures propres (le socle details gère le reste) */
 .traj>summary{font-size:15.5px}
 .traj .card{margin:0;border:0;border-radius:0;box-shadow:none}
@@ -165,7 +166,9 @@ svg text{fill:var(--fg)!important}
 /* ===== Minimap ===== */
 .minimap{margin:10px 0}
 .minimap svg{width:100%;height:auto;border-radius:12px;border:1px solid var(--border);display:block}
-.mapscroll{max-height:440px;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+.mapscroll{max-height:440px;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px;touch-action:none;user-select:none}
+.mapctl{display:flex;gap:8px;margin-top:8px}
+.mapctl .fchip{padding:8px 16px;font-size:16px;flex:0 0 auto}
 .mapscroll svg{min-width:780px}
 circle[data-i]{cursor:pointer}
 circle[data-i]:hover{stroke:var(--accent);stroke-width:3}
@@ -195,3 +198,7 @@ circle[data-i]:hover{stroke:var(--accent);stroke-width:3}
   text-overflow:ellipsis;
 }
 .meteo-slot:empty{display:none}
+
+/* Météo 3 jours sous le titre : 3 lignes (temp / pluie / vent) de la ville du jour */
+.wmini{margin:8px 0 0;display:flex;flex-direction:column;gap:2px}
+.wmini-l{font-size:13px;color:var(--fg);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 8%,transparent),color-mix(in srgb,var(--accent-2) 8%,transparent));border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:10px;padding:5px 10px}
