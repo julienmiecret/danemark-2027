@@ -10,8 +10,8 @@ const R = (p) => readFileSync(p, "utf8").replace(/\s+$/, "") + "\n";
 
 // Ordre fixe d'assemblage (déterministe, pas de readdir)
 const SECTIONS = ["s1-itineraire", "s3-parkings", "s4-logement", "sres", "s5-repas", "s6-activites", "s7-asavoir"];
-const CSS_FILES = ["tokens", "base", "components", "tiles", "accordions", "map", "gate", "meteo"];
-const JS_FILES = ["version", "gate", "tabs", "filters", "map", "meteo", "meteoheader"];
+const CSS_FILES = ["tokens", "base", "components", "tiles", "accordions", "gate", "meteo"];
+const JS_FILES = ["version", "gate", "tabs", "filters", "meteoheader"];
 
 // 1) styles.css / app.js = concaténation ordonnée des modules
 const stylesCss = CSS_FILES.map((n) => R(`src/styles/${n}.css`)).join("");

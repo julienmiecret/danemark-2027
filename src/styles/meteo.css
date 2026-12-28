@@ -1,19 +1,7 @@
-/* Météo par ville/date — slots .meteo-slot */
-.meteo-slot{
-  font-size:13px;
-  line-height:1.4;
-  color:var(--muted);
-  background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 8%,var(--card)),color-mix(in srgb,var(--accent-2) 8%,var(--card)));
-  border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);
-  border-radius:10px;
-  padding:8px 12px;
-  margin-bottom:8px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.meteo-slot:empty{display:none}
+/* (slots .meteo-slot supprimés — météo centralisée dans le header) */
 
-/* Météo 3 jours sous le titre : 3 lignes (temp / pluie / vent) de la ville du jour */
-.wmini{margin:8px 0 0;display:flex;flex-direction:column;gap:2px}
-.wmini-l{font-size:13px;color:var(--fg);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 8%,transparent),color-mix(in srgb,var(--accent-2) 8%,transparent));border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:10px;padding:5px 10px}
+/* Météo 3 jours sous le titre : mini-table alignée (colonnes = jours, lignes = temp/pluie/vent) */
+.wmini{margin:10px 0 0}
+.wgrid{display:grid;grid-template-columns:auto repeat(3,1fr);gap:3px 12px;align-items:baseline;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 8%,transparent),color-mix(in srgb,var(--accent-2) 8%,transparent));border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:12px;padding:8px 12px;font-size:13px}
+.wgrid .wd{font-weight:700;font-size:12.5px;white-space:nowrap}
+.wgrid .wl{color:var(--muted);font-weight:700}
